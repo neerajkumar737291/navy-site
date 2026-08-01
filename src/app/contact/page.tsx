@@ -70,7 +70,7 @@ export default function ContactPage() {
 
   const offices = [
     {
-      // name: "Singapore HQ",
+      name: "Bengaluru HQ",
       address: "40, 17th Main Rd, KHB Colony, 6th Block, Koramangala, Bengaluru, Karnataka 560095",
       phone: "+65 6789 0123",
       email: "sg@Ocearis-alliance.com",
