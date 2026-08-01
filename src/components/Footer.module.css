@@ -1,0 +1,151 @@
+.footer {
+  background-color: #030810;
+  border-top: 1px solid rgba(212, 175, 55, 0.15);
+  color: var(--color-text-light);
+  padding: 80px 0 30px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 2fr;
+  gap: 48px;
+  margin-bottom: 60px;
+}
+
+@media (max-width: 992px) {
+  .footerGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 576px) {
+  .footerGrid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.colBrand {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-accent);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-white);
+  letter-spacing: 0.05em;
+}
+
+.logoIcon {
+  color: var(--color-brass);
+}
+
+.description {
+  color: var(--color-text-muted-dark);
+  font-size: 0.95rem;
+  max-width: 320px;
+}
+
+.title {
+  color: var(--color-white);
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 24px;
+  position: relative;
+  display: inline-block;
+}
+
+.title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 30px;
+  height: 2px;
+  background: var(--color-brass);
+}
+
+.linksList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.linkItem a {
+  color: var(--color-text-muted-dark);
+  font-size: 0.95rem;
+  transition: all var(--transition-fast);
+}
+
+.linkItem a:hover {
+  color: var(--color-brass);
+  padding-left: 4px;
+}
+
+.colContact {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contactItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--color-text-muted-dark);
+  font-size: 0.95rem;
+}
+
+.contactItem svg {
+  color: var(--color-brass);
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.07);
+  margin-bottom: 30px;
+}
+
+.footerBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  color: var(--color-text-muted-dark);
+  font-size: 0.85rem;
+}
+
+.bottomLinks {
+  display: flex;
+  gap: 24px;
+}
+
+.bottomLinks a {
+  color: var(--color-text-muted-dark);
+}
+
+.bottomLinks a:hover {
+  color: var(--color-brass);
+}
+
+@media (max-width: 576px) {
+  .footerBottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
