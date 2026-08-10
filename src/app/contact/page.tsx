@@ -68,12 +68,29 @@ export default function ContactPage() {
     }
   };
 
-  const offices = [
+  const offices: {
+    name?: string;
+    address: string;
+    phone: string;
+    email: string;
+  }[] = [
     {
-      name: "Bengaluru HQ",
-      address: "40, 17th Main Rd, KHB Colony, 6th Block, Koramangala, Bengaluru, Karnataka 560095",
+      name: "Singapore HQ",
+      address: "80 Raffles Place, #32-01 UOB Plaza, Singapore 048624",
       phone: "+65 6789 0123",
-      email: "sg@Ocearis-alliance.com",
+      email: "hq@ocearismarine.com",
+    },
+    {
+      name: "Malaysia Office",
+      address: "Level 12, Menara Maxis, Kuala Lumpur City Centre, 50088 Kuala Lumpur, Malaysia",
+      phone: "+60 3-2170 5588",
+      email: "malaysia@ocearismarine.com",
+    },
+    {
+      name: "Bengaluru Office",
+      address: "40, 17th Main Rd, KHB Colony, 6th Block, Koramangala, Bengaluru, Karnataka 560095",
+      phone: "+91 80 4123 5566",
+      email: "careers@ocearismarine.com",
     },
   ];
 
@@ -139,22 +156,24 @@ export default function ContactPage() {
               <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
                 {offices.map((office, idx) => (
                   <div key={idx} className={styles.officeCard}>
-                    <h3 className={styles.officeName}>{office.name}</h3>
+                    {office.name && (
+                      <h3 className={styles.officeName}>{office.name}</h3>
+                    )}
                     
                     <div className={styles.detailRow}>
                       <MapPin size={18} />
                       <span>{office.address}</span>
                     </div>
                     
-                    <div className={styles.detailRow}>
+                    {/* <div className={styles.detailRow}>
                       <Phone size={18} />
                       <span>{office.phone}</span>
-                    </div>
+                    </div> */}
                     
-                    <div className={styles.detailRow}>
+                    {/* <div className={styles.detailRow}>
                       <Mail size={18} />
                       <span>{office.email}</span>
-                    </div>
+                    </div> */}
                   </div>
                 ))}
               </div>

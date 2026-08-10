@@ -1,6 +1,13 @@
 import React from "react";
 import Link from "next/link";
-import { ShipWheel, Mail, Phone, MapPin } from "./Icons";
+import Image from "next/image";
+import {
+  ShipWheel,
+  Mail,
+  Phone,
+  MapPin,
+  ArrowRight,
+} from "./Icons";
 import styles from "./Footer.module.css";
 
 export const Footer: React.FC = () => {
@@ -8,90 +15,255 @@ export const Footer: React.FC = () => {
 
   return (
     <footer className={styles.footer}>
-      <div className="container">
+
+      {/* Decorative background */}
+      <div className={styles.backgroundGlow}></div>
+      <div className={styles.backgroundGrid}></div>
+
+      <div className={`${styles.footerContainer} container`}>
+
+        {/* =====================================================
+            MAIN FOOTER
+        ===================================================== */}
+
         <div className={styles.footerGrid}>
-          {/* Brand Info */}
-          <div className={styles.colBrand}>
-            <div className={styles.logo}>
-              <ShipWheel size={32} className={styles.logoIcon} />
-              <span>Ocearis</span>
-            </div>
+
+          {/* Brand */}
+          <div className={styles.brandColumn}>
+
+            <Link href="/" className={styles.logo}>
+            <Image src="/navy-logo-updated.png" alt="" width={100} height={60} priority />
+
+              <span className={styles.logoText}>
+                <span className={styles.logoName}>
+                  OCEARIS
+                </span>
+
+                <span className={styles.logoSub}>
+                  ALLIANCE
+                </span>
+              </span>
+            </Link>
+
             <p className={styles.description}>
-              Leading the global maritime industry with elite vessel management, crew logistics, training, and technical support services. Sailing with excellence since 1995.
+              Leading the global maritime industry with elite vessel
+              management, crew logistics, training, and technical
+              support services.
             </p>
+
+            <div className={styles.brandLine}></div>
+
+            <span className={styles.established}>
+              Sailing with excellence since 2014
+            </span>
+
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h3 className={styles.title}>Company</h3>
+
+          {/* Company */}
+          <div className={styles.linkColumn}>
+
+            <div className={styles.columnHeading}>
+              <span>01</span>
+              <h3>Company</h3>
+            </div>
+
             <ul className={styles.linksList}>
-              <li className={styles.linkItem}>
-                <Link href="/about">About Us</Link>
+
+              <li>
+                <Link href="/about">
+                  <span>About Us</span>
+                  <ArrowRight size={14} />
+                </Link>
               </li>
-              <li className={styles.linkItem}>
-                <Link href="/people">Our People</Link>
+
+              <li>
+                <Link href="/news">
+                  <span>News & Insights</span>
+                  <ArrowRight size={14} />
+                </Link>
               </li>
-              <li className={styles.linkItem}>
-                <Link href="/news">News & Insights</Link>
+
+              <li>
+                <Link href="/careers">
+                  <span>Careers</span>
+                  <ArrowRight size={14} />
+                </Link>
               </li>
-              <li className={styles.linkItem}>
-                <Link href="/careers">Careers</Link>
+
+              <li>
+                <Link href="/contact">
+                  <span>Contact</span>
+                  <ArrowRight size={14} />
+                </Link>
               </li>
+
             </ul>
+
           </div>
+
 
           {/* Services */}
-          <div>
-            <h3 className={styles.title}>Services</h3>
+          <div className={styles.linkColumn}>
+
+            <div className={styles.columnHeading}>
+              <span>02</span>
+              <h3>Services</h3>
+            </div>
+
             <ul className={styles.linksList}>
-              <li className={styles.linkItem}>
-                <Link href="/services#vessel-management">Ship Management</Link>
+
+              <li>
+                <Link href="/services#vessel-management">
+                  <span>Ship Management</span>
+                  <ArrowRight size={14} />
+                </Link>
               </li>
-              <li className={styles.linkItem}>
-                <Link href="/services#crewing">Crew Operations</Link>
+
+              <li>
+                <Link href="/services#crewing">
+                  <span>Crew Operations</span>
+                  <ArrowRight size={14} />
+                </Link>
               </li>
-              <li className={styles.linkItem}>
-                <Link href="/services#training">Marine Academy</Link>
+
+              <li>
+                <Link href="/services#training">
+                  <span>Marine Academy</span>
+                  <ArrowRight size={14} />
+                </Link>
               </li>
-              <li className={styles.linkItem}>
-                <Link href="/services#advisory">Advisory & Tech</Link>
+
+              <li>
+                <Link href="/services#advisory">
+                  <span>Advisory & Tech</span>
+                  <ArrowRight size={14} />
+                </Link>
               </li>
+
             </ul>
+
           </div>
 
-          {/* Contact Details */}
-          <div className={styles.colContact}>
-            <h3 className={styles.title}>Global HQ</h3>
-            <div className={styles.contactItem}>
-              <MapPin size={18} />
-              <span>
-                40, 17th Main Rd, KHB Colony, <br />
-                6th Block, Koramangala,<br />
-                Bengaluru, Karnataka 560095
-              </span>
+
+          {/* Global HQ */}
+          <div className={styles.contactColumn}>
+
+            <div className={styles.columnHeading}>
+              <span>03</span>
+              <h3>Global HQ</h3>
             </div>
-            <div className={styles.contactItem}>
-              <Phone size={18} />
-              <span>+65 6789 0123</span>
+
+            <div className={styles.contactList}>
+
+              <div className={styles.contactItem}>
+
+                <div className={styles.contactIcon}>
+                  <MapPin size={17} />
+                </div>
+
+                <div>
+                  <span className={styles.contactLabel}>
+                    Headquarters
+                  </span>
+
+                  <p>
+                    80 Raffles Place, #32-01
+                    <br />
+                    UOB Plaza, Singapore 048624
+                  </p>
+                </div>
+
+              </div>
+
+
+              <div className={styles.contactItem}>
+
+                <div className={styles.contactIcon}>
+                  <Phone size={17} />
+                </div>
+
+                <div>
+                  <span className={styles.contactLabel}>
+                    Global Office
+                  </span>
+
+                  <a href="tel:+6567890123">
+                    +1(514) 309-7768
+                  </a>
+                </div>
+
+              </div>
+
+
+              <div className={styles.contactItem}>
+
+                <div className={styles.contactIcon}>
+                  <Mail size={17} />
+                </div>
+
+                <div>
+                  <span className={styles.contactLabel}>
+                    Email
+                  </span>
+
+                  <a href="mailto:careers@ocearismarine.com">
+                    careers@ocearismarine.com
+                  </a>
+                </div>
+
+              </div>
+
             </div>
-            <div className={styles.contactItem}>
-              <Mail size={18} />
-              <span>contact@Ocearis-alliance.com</span>
-            </div>
+
           </div>
+
         </div>
 
-        <div className={styles.divider}></div>
+
+        {/* =====================================================
+            MARITIME STATEMENT
+        ===================================================== */}
+
+        <div className={styles.footerStatement}>
+
+          <div className={styles.statementLine}></div>
+
+          <div className={styles.statementContent}>
+            <ShipWheel size={20} />
+            <span>
+              GLOBAL MARITIME EXCELLENCE
+            </span>
+          </div>
+
+          <div className={styles.statementLine}></div>
+
+        </div>
+
+
+        {/* =====================================================
+            BOTTOM BAR
+        ===================================================== */}
 
         <div className={styles.footerBottom}>
-          <p>&copy; {currentYear} Ocearis Alliance. All rights reserved.</p>
+
+          <p>
+            © {currentYear} Ocearis Alliance.
+            <span> All rights reserved.</span>
+          </p>
+
           <div className={styles.bottomLinks}>
-            <Link href="/privacy">Privacy Policy</Link>
-            <Link href="/terms">Terms of Service</Link>
-            <Link href="/sitemap">Sitemap</Link>
+
+            <Link href="/sitemap">
+              Sitemap
+            </Link>
+
           </div>
+
         </div>
+
       </div>
+
     </footer>
   );
 };

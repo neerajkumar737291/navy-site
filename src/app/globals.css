@@ -277,3 +277,1825 @@ button {
   animation: drawWave 20s linear infinite;
   fill: currentColor;
 }
+
+/* =========================================================
+   PREMIUM MARITIME TIMELINE
+   ========================================================= */
+
+.maritime-premium-timeline {
+  position: relative;
+  padding: 120px 0 140px;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(20, 91, 140, 0.18),
+      transparent 42%
+    ),
+    linear-gradient(
+      180deg,
+      #061827 0%,
+      #071d2d 50%,
+      #041421 100%
+    );
+
+  color: #ffffff;
+}
+
+
+/* Subtle background glow */
+
+.maritime-premium-timeline::before {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  background: radial-gradient(
+    circle,
+    rgba(36, 133, 190, 0.08),
+    transparent 68%
+  );
+
+  pointer-events: none;
+}
+
+
+/* Very subtle grid */
+
+.maritime-premium-timeline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 70px 70px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 20%,
+    black 80%,
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+
+/* Container */
+
+.maritime-timeline-container {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.maritime-timeline-header {
+  max-width: 760px;
+  margin: 0 auto 100px;
+  text-align: center;
+}
+
+
+.maritime-timeline-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 20px;
+
+  color: #d6a84f;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+
+.maritime-timeline-eyebrow::before,
+.maritime-timeline-eyebrow::after {
+  content: "";
+  width: 32px;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d6a84f
+  );
+}
+
+
+.maritime-timeline-eyebrow::after {
+  background: linear-gradient(
+    90deg,
+    #d6a84f,
+    transparent
+  );
+}
+
+
+.maritime-timeline-title {
+  margin: 0;
+
+  font-size: clamp(42px, 5vw, 68px);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff 15%,
+    #dcebf5 55%,
+    #8dbbd4 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+
+.maritime-timeline-description {
+  max-width: 650px;
+
+  margin: 26px auto 0;
+
+  color: rgba(220, 235, 245, 0.68);
+
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   TIMELINE
+   ========================================================= */
+
+.maritime-timeline {
+  position: relative;
+
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 0 40px;
+}
+
+
+/* Central line */
+
+.maritime-timeline-line {
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+  left: 50%;
+
+  width: 1px;
+
+  transform: translateX(-50%);
+
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(214, 168, 79, 0.7) 10%,
+    rgba(93, 166, 207, 0.5) 50%,
+    rgba(214, 168, 79, 0.7) 90%,
+    transparent 100%
+  );
+}
+
+
+/* =========================================================
+   TIMELINE ITEM
+   ========================================================= */
+
+.maritime-timeline-item {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 1fr 110px 1fr;
+  align-items: center;
+
+  min-height: 190px;
+
+  margin-bottom: 35px;
+}
+
+
+/* =========================================================
+   MARKER
+   ========================================================= */
+
+.maritime-timeline-marker {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 18px;
+  height: 18px;
+
+  transform: translate(-50%, -50%);
+
+  border: 1px solid rgba(214, 168, 79, 0.9);
+  border-radius: 50%;
+
+  background: #071d2d;
+
+  box-shadow:
+    0 0 0 6px rgba(214, 168, 79, 0.07),
+    0 0 25px rgba(214, 168, 79, 0.25);
+
+  z-index: 5;
+}
+
+
+.maritime-timeline-marker span {
+  position: absolute;
+
+  width: 6px;
+  height: 6px;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background: #d6a84f;
+
+  box-shadow: 0 0 12px rgba(214, 168, 79, 0.8);
+}
+
+
+/* =========================================================
+   YEAR
+   ========================================================= */
+
+.maritime-timeline-year {
+  grid-column: 2;
+
+  text-align: center;
+
+  color: #d6a84f;
+
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+
+.maritime-timeline-card {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 22px;
+
+  min-height: 145px;
+
+  padding: 26px 28px;
+
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.065),
+      rgba(255, 255, 255, 0.025)
+    );
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.18);
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+
+.maritime-timeline-card:hover {
+  transform: translateY(-5px);
+
+  border-color: rgba(214, 168, 79, 0.4);
+
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.28),
+    0 0 30px rgba(214, 168, 79, 0.06);
+}
+
+
+/* =========================================================
+   LEFT / RIGHT POSITIONING
+   ========================================================= */
+
+.maritime-timeline-left .maritime-timeline-card {
+  grid-column: 1;
+
+  margin-right: 45px;
+}
+
+
+.maritime-timeline-right .maritime-timeline-card {
+  grid-column: 3;
+
+  margin-left: 45px;
+}
+
+
+/* =========================================================
+   CARD NUMBER
+   ========================================================= */
+
+.maritime-timeline-card-number {
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  border: 1px solid rgba(214, 168, 79, 0.3);
+  border-radius: 12px;
+
+  background: rgba(214, 168, 79, 0.07);
+
+  color: #d6a84f;
+
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+
+/* =========================================================
+   CARD CONTENT
+   ========================================================= */
+
+.maritime-timeline-card-content {
+  flex: 1;
+}
+
+
+.maritime-timeline-card-content h4 {
+  margin: 0 0 9px;
+
+  color: #ffffff;
+
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 650;
+}
+
+
+.maritime-timeline-card-content p {
+  margin: 0;
+
+  color: rgba(220, 235, 245, 0.63);
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   ARROW
+   ========================================================= */
+
+.maritime-timeline-card-arrow {
+  flex-shrink: 0;
+
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+
+  color: rgba(255, 255, 255, 0.55);
+
+  font-size: 18px;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+
+.maritime-timeline-card:hover .maritime-timeline-card-arrow {
+  transform: translateX(4px);
+
+  background: #d6a84f;
+
+  color: #071d2d;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .maritime-premium-timeline {
+    padding: 90px 0 100px;
+  }
+
+  .maritime-timeline-header {
+    margin-bottom: 65px;
+    padding: 0 20px;
+  }
+
+  .maritime-timeline {
+    padding-left: 45px;
+    padding-right: 20px;
+  }
+
+  .maritime-timeline-line {
+    left: 14px;
+
+    transform: none;
+  }
+
+  .maritime-timeline-item {
+    display: block;
+
+    min-height: auto;
+
+    margin-bottom: 28px;
+    padding-left: 25px;
+  }
+
+  .maritime-timeline-marker {
+    left: 14px;
+    top: 28px;
+
+    transform: translateX(-50%);
+  }
+
+  .maritime-timeline-year {
+    margin-bottom: 12px;
+
+    text-align: left;
+
+    font-size: 13px;
+  }
+
+  .maritime-timeline-left .maritime-timeline-card,
+  .maritime-timeline-right .maritime-timeline-card {
+    margin: 0;
+  }
+
+  .maritime-timeline-card {
+    min-height: 0;
+
+    padding: 22px;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 520px) {
+
+  .maritime-premium-timeline {
+    padding: 75px 0 80px;
+  }
+
+  .maritime-timeline-title {
+    font-size: 40px;
+  }
+
+  .maritime-timeline-description {
+    font-size: 14px;
+  }
+
+  .maritime-timeline {
+    padding-left: 32px;
+    padding-right: 15px;
+  }
+
+  .maritime-timeline-line {
+    left: 10px;
+  }
+
+  .maritime-timeline-marker {
+    left: 10px;
+
+    width: 15px;
+    height: 15px;
+  }
+
+  .maritime-timeline-marker span {
+    width: 5px;
+    height: 5px;
+  }
+
+  .maritime-timeline-item {
+    padding-left: 22px;
+  }
+
+  .maritime-timeline-card {
+    gap: 14px;
+    padding: 18px;
+    border-radius: 15px;
+  }
+
+  .maritime-timeline-card-number {
+    width: 40px;
+    height: 40px;
+  }
+
+  .maritime-timeline-card-content h4 {
+    font-size: 17px;
+  }
+
+  .maritime-timeline-card-content p {
+    font-size: 13px;
+  }
+
+  .maritime-timeline-card-arrow {
+    display: none;
+  }
+}
+
+/* =========================================================
+   OCEARIS PREMIUM MARITIME CTA
+   ========================================================= */
+
+.ocearis-premium-cta {
+  position: relative;
+  min-height: 620px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  background: #031522;
+  color: #ffffff;
+}
+
+
+/* ---------------------------------------------------------
+   BACKGROUND
+   --------------------------------------------------------- */
+
+.ocearis-cta-bg {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(2, 18, 31, 0.97) 0%,
+      rgba(3, 24, 39, 0.91) 38%,
+      rgba(3, 24, 39, 0.68) 65%,
+      rgba(3, 21, 34, 0.78) 100%
+    ),
+    url("/images/marine-cta.jpg");
+
+  background-size: cover;
+  background-position: center;
+
+  transform: scale(1.02);
+
+  z-index: 0;
+}
+
+
+/*
+  If you don't have an image yet, replace the background
+  above with this:
+
+  background:
+    radial-gradient(
+      circle at 70% 50%,
+      rgba(20, 103, 148, 0.25),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      #021521,
+      #07304a
+    );
+*/
+
+
+/* ---------------------------------------------------------
+   DARK OVERLAY
+   --------------------------------------------------------- */
+
+.ocearis-cta-overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at 72% 50%,
+      rgba(213, 168, 79, 0.10),
+      transparent 30%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(2, 15, 26, 0.18),
+      rgba(2, 15, 26, 0.38)
+    );
+
+  z-index: 1;
+}
+
+
+/* ---------------------------------------------------------
+   SUBTLE GRID
+   --------------------------------------------------------- */
+
+.ocearis-premium-cta::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 80px 80px;
+
+  mask-image: linear-gradient(
+    to right,
+    black,
+    transparent 80%
+  );
+
+  pointer-events: none;
+
+  z-index: 2;
+}
+
+
+/* ---------------------------------------------------------
+   CONTAINER
+   --------------------------------------------------------- */
+
+.ocearis-cta-container {
+  position: relative;
+
+  width: 100%;
+  max-width: 1250px;
+
+  margin: 0 auto;
+  padding: 100px 30px;
+
+  z-index: 3;
+}
+
+
+/* ---------------------------------------------------------
+   CONTENT
+   --------------------------------------------------------- */
+
+.ocearis-cta-content {
+  width: min(700px, 100%);
+
+  text-align: left;
+}
+
+
+/* ---------------------------------------------------------
+   ICON
+   --------------------------------------------------------- */
+
+.ocearis-cta-icon {
+  width: 72px;
+  height: 72px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 28px;
+
+  border: 1px solid rgba(214, 168, 79, 0.38);
+  border-radius: 50%;
+
+  color: var(--color-brass, #d6a84f);
+
+  background: rgba(214, 168, 79, 0.07);
+
+  box-shadow:
+    0 0 0 8px rgba(214, 168, 79, 0.035),
+    0 0 35px rgba(214, 168, 79, 0.12);
+}
+
+
+/* ---------------------------------------------------------
+   EYEBROW
+   --------------------------------------------------------- */
+
+.ocearis-cta-eyebrow {
+  display: block;
+
+  margin-bottom: 18px;
+
+  color: #d6a84f;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+
+/* ---------------------------------------------------------
+   TITLE
+   --------------------------------------------------------- */
+
+.ocearis-cta-title {
+  margin: 0;
+
+  max-width: 700px;
+
+  font-size: clamp(46px, 6vw, 78px);
+  line-height: 1.02;
+
+  font-weight: 700;
+  letter-spacing: -0.045em;
+
+  color: #ffffff;
+}
+
+
+.ocearis-cta-title span {
+  display: block;
+
+  background: linear-gradient(
+    110deg,
+    #d6a84f 0%,
+    #f0d18a 45%,
+    #ffffff 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  color: transparent;
+}
+
+
+/* ---------------------------------------------------------
+   GOLD LINE
+   --------------------------------------------------------- */
+
+.ocearis-cta-line {
+  width: 75px;
+  height: 2px;
+
+  margin: 28px 0 25px;
+
+  background: linear-gradient(
+    90deg,
+    #d6a84f,
+    rgba(214, 168, 79, 0)
+  );
+}
+
+
+/* ---------------------------------------------------------
+   DESCRIPTION
+   --------------------------------------------------------- */
+
+.ocearis-cta-description {
+  max-width: 620px;
+
+  margin: 0;
+
+  color: rgba(235, 243, 248, 0.72);
+
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+
+/* ---------------------------------------------------------
+   BUTTON GROUP
+   --------------------------------------------------------- */
+
+.ocearis-cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  margin-top: 38px;
+}
+
+
+/* ---------------------------------------------------------
+   PRIMARY BUTTON
+   --------------------------------------------------------- */
+
+.ocearis-cta-primary,
+.ocearis-cta-secondary {
+  min-height: 56px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 22px;
+
+  padding: 0 24px;
+
+  border-radius: 3px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  text-decoration: none;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+.ocearis-cta-primary {
+  color: #071a28;
+
+  background: #d6a84f;
+
+  border: 1px solid #d6a84f;
+
+  box-shadow:
+    0 10px 35px rgba(214, 168, 79, 0.15);
+}
+
+
+.ocearis-cta-primary:hover {
+  transform: translateY(-3px);
+
+  background: #e5bd6c;
+
+  border-color: #e5bd6c;
+
+  box-shadow:
+    0 15px 40px rgba(214, 168, 79, 0.25);
+}
+
+
+/* ---------------------------------------------------------
+   SECONDARY BUTTON
+   --------------------------------------------------------- */
+
+.ocearis-cta-secondary {
+  color: #ffffff;
+
+  background: rgba(255, 255, 255, 0.035);
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+
+  backdrop-filter: blur(8px);
+}
+
+
+.ocearis-cta-secondary:hover {
+  transform: translateY(-3px);
+
+  background: rgba(255, 255, 255, 0.10);
+
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+
+/* ---------------------------------------------------------
+   ARROW
+   --------------------------------------------------------- */
+
+.ocearis-cta-arrow {
+  font-size: 20px;
+  line-height: 1;
+
+  transition:
+    transform 0.3s ease;
+}
+
+
+.ocearis-cta-primary:hover .ocearis-cta-arrow,
+.ocearis-cta-secondary:hover .ocearis-cta-arrow {
+  transform: translateX(5px);
+}
+
+
+/* ---------------------------------------------------------
+   DECORATIVE COMPASS
+   --------------------------------------------------------- */
+
+.ocearis-cta-compass {
+  position: absolute;
+
+  right: 7%;
+  top: 50%;
+
+  width: 330px;
+  height: 330px;
+
+  transform: translateY(-50%);
+
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  border-radius: 50%;
+
+  opacity: 0.65;
+
+  pointer-events: none;
+}
+
+
+/* Outer compass ring */
+
+.ocearis-compass-ring {
+  position: absolute;
+  inset: 28px;
+
+  border: 1px solid rgba(214, 168, 79, 0.18);
+
+  border-radius: 50%;
+}
+
+
+/* Inner ring */
+
+.ocearis-compass-ring-inner {
+  inset: 82px;
+
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+
+/* Compass directions */
+
+.ocearis-cta-compass span {
+  position: absolute;
+
+  color: rgba(255, 255, 255, 0.32);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 0.1em;
+}
+
+
+.ocearis-cta-compass span:nth-of-type(1) {
+  top: 12px;
+  left: 50%;
+
+  transform: translateX(-50%);
+}
+
+
+.ocearis-cta-compass span:nth-of-type(2) {
+  right: 12px;
+  top: 50%;
+
+  transform: translateY(-50%);
+}
+
+
+.ocearis-cta-compass span:nth-of-type(3) {
+  bottom: 12px;
+  left: 50%;
+
+  transform: translateX(-50%);
+}
+
+
+.ocearis-cta-compass span:nth-of-type(4) {
+  left: 12px;
+  top: 50%;
+
+  transform: translateY(-50%);
+}
+
+
+/* Compass needle */
+
+.ocearis-compass-needle {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 1px;
+  height: 125px;
+
+  transform: translate(-50%, -50%) rotate(42deg);
+
+  background: linear-gradient(
+    to bottom,
+    #d6a84f 50%,
+    rgba(255, 255, 255, 0.15) 50%
+  );
+
+  transform-origin: center;
+}
+
+
+/* ---------------------------------------------------------
+   BOTTOM SIGNATURE
+   --------------------------------------------------------- */
+
+.ocearis-cta-bottom {
+  position: absolute;
+
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  z-index: 4;
+
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+
+  padding: 18px 30px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+  background: rgba(1, 14, 24, 0.55);
+
+  backdrop-filter: blur(8px);
+
+  color: rgba(255, 255, 255, 0.42);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+}
+
+
+.ocearis-cta-bottom-line {
+  width: 45px;
+  height: 1px;
+
+  background: #d6a84f;
+
+  opacity: 0.7;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+  .ocearis-cta-compass {
+    right: -80px;
+
+    opacity: 0.25;
+  }
+
+  .ocearis-cta-content {
+    max-width: 650px;
+  }
+}
+
+
+@media (max-width: 700px) {
+
+  .ocearis-premium-cta {
+    min-height: 600px;
+  }
+
+  .ocearis-cta-container {
+    padding: 80px 22px 90px;
+  }
+
+  .ocearis-cta-content {
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .ocearis-cta-icon {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ocearis-cta-eyebrow {
+    font-size: 10px;
+  }
+
+  .ocearis-cta-title {
+    font-size: 46px;
+  }
+
+  .ocearis-cta-line {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ocearis-cta-description {
+    font-size: 14px;
+  }
+
+  .ocearis-cta-actions {
+    flex-direction: column;
+
+    width: 100%;
+  }
+
+  .ocearis-cta-primary,
+  .ocearis-cta-secondary {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .ocearis-cta-compass {
+    display: none;
+  }
+
+  .ocearis-cta-bottom {
+    justify-content: center;
+    padding: 15px;
+
+    font-size: 8px;
+  }
+}
+
+
+@media (max-width: 420px) {
+
+  .ocearis-cta-title {
+    font-size: 40px;
+  }
+
+  .ocearis-cta-description {
+    line-height: 1.7;
+  }
+
+  .ocearis-cta-bottom span:last-child {
+    display: none;
+  }
+
+  .ocearis-cta-bottom-line {
+    display: none;
+  }
+}
+
+/* =========================================================
+   OCEARIS — CORE MARITIME OPERATIONS
+   ========================================================= */
+
+.ocearis-operations-section {
+  position: relative;
+  overflow: hidden;
+
+  padding: 125px 0 135px;
+
+  background:
+    radial-gradient(
+      circle at 15% 35%,
+      rgba(19, 91, 132, 0.10),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 85% 70%,
+      rgba(214, 168, 79, 0.06),
+      transparent 30%
+    ),
+    #f7f9fa;
+
+  color: #082238;
+}
+
+
+/* subtle maritime background */
+
+.ocearis-operations-section::before {
+  content: "";
+
+  position: absolute;
+  width: 600px;
+  height: 600px;
+
+  right: -260px;
+  top: -180px;
+
+  border: 1px solid rgba(8, 34, 56, 0.035);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 70px rgba(8, 34, 56, 0.018),
+    0 0 0 140px rgba(8, 34, 56, 0.012);
+
+  pointer-events: none;
+}
+
+
+/* another decorative ring */
+
+.ocearis-operations-section::after {
+  content: "";
+
+  position: absolute;
+
+  width: 350px;
+  height: 350px;
+
+  left: -220px;
+  bottom: -160px;
+
+  border: 1px solid rgba(214, 168, 79, 0.12);
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+
+.ocearis-operations-container {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.ocearis-operations-header {
+  max-width: 760px;
+
+  margin: 0 auto 70px;
+
+  text-align: center;
+}
+
+
+.ocearis-operations-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 19px;
+
+  color: #b28a3c;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+
+.ocearis-operations-eyebrow span {
+  width: 28px;
+  height: 1px;
+
+  background: #c69b4b;
+}
+
+
+.ocearis-operations-title {
+  margin: 0;
+
+  font-size: clamp(42px, 5vw, 64px);
+  line-height: 1.06;
+
+  letter-spacing: -0.045em;
+  font-weight: 700;
+
+  color: #082238;
+}
+
+
+.ocearis-operations-title em {
+  display: block;
+
+  font-style: normal;
+
+  background: linear-gradient(
+    100deg,
+    #0a4164,
+    #1677a8
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  color: transparent;
+}
+
+
+.ocearis-operations-description {
+  max-width: 620px;
+
+  margin: 25px auto 0;
+
+  color: #667783;
+
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   GRID
+   ========================================================= */
+
+.ocearis-operations-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 22px;
+
+  max-width: 1180px;
+
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   CARD
+   ========================================================= */
+
+.ocearis-operation-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 455px;
+
+  padding: 34px 32px 30px;
+
+  overflow: hidden;
+
+  border: 1px solid #dce4e8;
+  border-radius: 4px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #ffffff 0%,
+      #f8fafb 100%
+    );
+
+  box-shadow:
+    0 12px 35px rgba(8, 34, 56, 0.045);
+
+  transition:
+    transform 0.4s cubic-bezier(.2,.8,.2,1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+
+/* top gold line */
+
+.ocearis-operation-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 3px;
+
+  background: linear-gradient(
+    90deg,
+    #c99a42,
+    #e4c77e,
+    transparent
+  );
+
+  transform: scaleX(0.25);
+
+  transform-origin: left;
+
+  transition:
+    transform 0.4s ease;
+}
+
+
+.ocearis-operation-card:hover {
+  transform: translateY(-10px);
+
+  border-color: rgba(22, 119, 168, 0.25);
+
+  box-shadow:
+    0 25px 55px rgba(8, 34, 56, 0.11);
+}
+
+
+.ocearis-operation-card:hover::before {
+  transform: scaleX(1);
+}
+
+
+/* =========================================================
+   FEATURED CARD
+   ========================================================= */
+
+.ocearis-operation-featured {
+  color: #ffffff;
+
+  border-color: #0a4164;
+
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(49, 143, 190, 0.22),
+      transparent 30%
+    ),
+    linear-gradient(
+      145deg,
+      #082238,
+      #063b5c
+    );
+
+  box-shadow:
+    0 20px 55px rgba(5, 35, 55, 0.18);
+}
+
+
+.ocearis-operation-featured::before {
+  transform: scaleX(1);
+
+  background: linear-gradient(
+    90deg,
+    #d1a14c,
+    #f0d28c
+  );
+}
+
+
+/* =========================================================
+   CARD TOP
+   ========================================================= */
+
+.ocearis-operation-top {
+  display: flex;
+
+  align-items: flex-start;
+  justify-content: space-between;
+
+  margin-bottom: 58px;
+}
+
+
+.ocearis-operation-number {
+  color: #aab9c1;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  letter-spacing: 0.14em;
+}
+
+
+.ocearis-operation-featured
+.ocearis-operation-number {
+  color: rgba(255, 255, 255, 0.42);
+}
+
+
+/* =========================================================
+   ICON
+   ========================================================= */
+
+.ocearis-operation-icon {
+  width: 62px;
+  height: 62px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(194, 149, 65, 0.28);
+
+  border-radius: 50%;
+
+  color: #b98b38;
+
+  background: rgba(201, 154, 66, 0.065);
+
+  transition:
+    transform 0.4s ease,
+    background 0.4s ease;
+}
+
+
+.ocearis-operation-card:hover
+.ocearis-operation-icon {
+  transform: rotate(-6deg) scale(1.05);
+
+  background: rgba(201, 154, 66, 0.12);
+}
+
+
+.ocearis-operation-featured
+.ocearis-operation-icon {
+  color: #e2bd68;
+
+  border-color: rgba(226, 189, 104, 0.32);
+
+  background: rgba(226, 189, 104, 0.08);
+}
+
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
+
+.ocearis-operation-content {
+  position: relative;
+
+  z-index: 2;
+}
+
+
+.ocearis-operation-label {
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: #b18a43;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+
+.ocearis-operation-featured
+.ocearis-operation-label {
+  color: #d9b65f;
+}
+
+
+.ocearis-operation-content h3 {
+  margin: 0 0 17px;
+
+  color: #082238;
+
+  font-size: 26px;
+  line-height: 1.2;
+
+  font-weight: 700;
+
+  letter-spacing: -0.025em;
+}
+
+
+.ocearis-operation-featured
+.ocearis-operation-content h3 {
+  color: #ffffff;
+}
+
+
+.ocearis-operation-content p {
+  margin: 0;
+
+  color: #6b7b84;
+
+  font-size: 14px;
+
+  line-height: 1.8;
+}
+
+
+.ocearis-operation-featured
+.ocearis-operation-content p {
+  color: rgba(233, 242, 247, 0.67);
+}
+
+
+/* =========================================================
+   LINK
+   ========================================================= */
+
+.ocearis-operation-link {
+  position: relative;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  width: fit-content;
+
+  margin-top: auto;
+  padding-top: 28px;
+
+  color: #0a4164;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 0.11em;
+
+  text-transform: uppercase;
+
+  text-decoration: none;
+
+  transition:
+    color 0.3s ease,
+    gap 0.3s ease;
+}
+
+
+.ocearis-operation-link::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 15px;
+
+  width: 30px;
+  height: 1px;
+
+  background: #c69b4b;
+
+  transition:
+    width 0.3s ease;
+}
+
+
+.ocearis-operation-link:hover {
+  gap: 18px;
+
+  color: #b2873b;
+}
+
+
+.ocearis-operation-link:hover::before {
+  width: 50px;
+}
+
+
+.ocearis-operation-featured
+.ocearis-operation-link {
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   HUGE WATERMARK NUMBER
+   ========================================================= */
+
+.ocearis-operation-watermark {
+  position: absolute;
+
+  right: -12px;
+  bottom: -40px;
+
+  font-size: 170px;
+  line-height: 1;
+
+  font-weight: 800;
+
+  color: rgba(8, 34, 56, 0.025);
+
+  pointer-events: none;
+
+  user-select: none;
+}
+
+
+.ocearis-operation-featured
+.ocearis-operation-watermark {
+  color: rgba(255, 255, 255, 0.035);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+  .ocearis-operations-grid {
+    grid-template-columns: 1fr;
+
+    max-width: 650px;
+  }
+
+  .ocearis-operation-card {
+    min-height: 400px;
+  }
+}
+
+
+@media (max-width: 700px) {
+
+  .ocearis-operations-section {
+    padding: 90px 0 100px;
+  }
+
+  .ocearis-operations-header {
+    margin-bottom: 50px;
+
+    padding: 0 20px;
+  }
+
+  .ocearis-operations-title {
+    font-size: 43px;
+  }
+
+  .ocearis-operations-description {
+    font-size: 14px;
+  }
+
+  .ocearis-operation-card {
+    min-height: 390px;
+
+    padding: 28px 25px;
+  }
+
+  .ocearis-operation-top {
+    margin-bottom: 45px;
+  }
+}
+
+
+@media (max-width: 450px) {
+
+  .ocearis-operations-title {
+    font-size: 37px;
+  }
+
+  .ocearis-operation-card {
+    min-height: 380px;
+  }
+
+  .ocearis-operation-content h3 {
+    font-size: 23px;
+  }
+
+  .ocearis-operation-watermark {
+    font-size: 130px;
+  }
+}

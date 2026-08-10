@@ -1,221 +1,913 @@
+/* =========================================================
+   OCEARIS ALLIANCE
+   PREMIUM CAREERS / RECRUITMENT PAGE
+   ========================================================= */
+
+.page {
+  background: #f4f7f8;
+  color: #082238;
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
 .header {
   position: relative;
-  background: linear-gradient(180deg, #050E1A 0%, #0D1B2E 100%);
-  padding: 140px 0 80px 0;
+
+  min-height: 520px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 150px 0 105px;
+
+  overflow: hidden;
+
   text-align: center;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+
+  background:
+    radial-gradient(
+      circle at 72% 30%,
+      rgba(26, 109, 149, 0.24),
+      transparent 32%
+    ),
+    linear-gradient(
+      135deg,
+      #031521 0%,
+      #062940 55%,
+      #041725 100%
+    );
+
+  border-bottom: 1px solid rgba(212, 175, 55, 0.18);
 }
+
+
+/* Subtle navigation/grid texture */
+
+.header::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.022) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.022) 1px,
+      transparent 1px
+    );
+
+  background-size: 80px 80px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black,
+    transparent 85%
+  );
+
+  pointer-events: none;
+}
+
+
+/* Decorative compass/radar ring */
+
+.header::after {
+  content: "";
+
+  position: absolute;
+
+  width: 580px;
+  height: 580px;
+
+  right: -260px;
+  top: -280px;
+
+  border: 1px solid rgba(212, 175, 55, 0.08);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 65px rgba(212, 175, 55, 0.018),
+    0 0 0 130px rgba(212, 175, 55, 0.012);
+
+  pointer-events: none;
+}
+
+
+.header > .container {
+  position: relative;
+
+  z-index: 2;
+}
+
 
 .header h1 {
+  margin: 0;
+
+  color: #ffffff;
+
   font-family: var(--font-accent);
-  font-size: 3.5rem;
-  color: var(--color-white);
-  margin-bottom: 16px;
+
+  font-size: clamp(46px, 6vw, 72px);
+
+  line-height: 1.02;
+
+  letter-spacing: -0.045em;
 }
+
+
+.header h1::after {
+  content: "";
+
+  display: block;
+
+  width: 55px;
+  height: 2px;
+
+  margin: 25px auto 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d5aa52,
+    transparent
+  );
+}
+
 
 .header p {
-  color: var(--color-text-muted-dark);
-  font-size: 1.15rem;
-  max-width: 600px;
-  margin: 0 auto;
+  max-width: 650px;
+
+  margin: 27px auto 0;
+
+  color: rgba(225, 239, 246, 0.68);
+
+  font-size: 15px;
+
+  line-height: 1.85;
 }
+
+
+/* =========================================================
+   CAREERS MAIN SECTION
+   ========================================================= */
 
 .careersSection {
-  background-color: var(--color-navy-deep);
-  padding: 80px 0;
+  position: relative;
+
+  padding: 110px 0 125px;
+
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(14, 96, 136, 0.045),
+      transparent 28%
+    ),
+    #f4f7f8;
 }
+
+
+/* =========================================================
+   SECTION HEADER
+   ========================================================= */
 
 .sectionHeader {
+  max-width: 700px;
+
+  margin: 0 auto 55px;
+
   text-align: center;
-  max-width: 600px;
-  margin: 0 auto 60px auto;
 }
+
 
 .sectionSubtitle {
-  color: var(--color-brass);
-  font-weight: 600;
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 17px;
+
+  color: #a47b31;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.2em;
+
   text-transform: uppercase;
-  letter-spacing: 0.15em;
-  font-size: 0.9rem;
-  margin-bottom: 12px;
-  display: block;
 }
+
+
+.sectionSubtitle::before,
+.sectionSubtitle::after {
+  content: "";
+
+  width: 24px;
+  height: 1px;
+
+  background: #c6a15a;
+}
+
 
 .sectionTitle {
+  margin: 0;
+
+  color: #082238;
+
   font-family: var(--font-accent);
-  font-size: 2.5rem;
-  color: var(--color-white);
+
+  font-size: clamp(34px, 4vw, 48px);
+
+  line-height: 1.08;
+
+  letter-spacing: -0.04em;
 }
 
-/* Open Positions Grid */
+
+/* =========================================================
+   VACANCIES
+   ========================================================= */
+
 .positionsGrid {
   display: grid;
+
   grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-  margin-bottom: 80px;
+
+  gap: 24px;
+
+  margin-bottom: 105px;
 }
+
+
+/* =========================================================
+   POSITION CARD
+   ========================================================= */
 
 .positionCard {
-  background: rgba(13, 27, 46, 0.5);
-  border: 1px solid rgba(27, 59, 95, 0.4);
-  padding: 32px;
-  border-radius: var(--radius-lg);
+  position: relative;
+
   display: flex;
+
   flex-direction: column;
-  gap: 20px;
-  transition: all var(--transition-normal);
+
+  min-height: 310px;
+
+  padding: 32px;
+
+  overflow: hidden;
+
+  background: #ffffff;
+
+  border: 1px solid #dce5e9;
+
+  box-shadow:
+    0 8px 30px rgba(8, 34, 56, 0.045);
+
+  transition:
+    transform 0.4s cubic-bezier(.2,.8,.2,1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
 }
+
+
+/* Gold top line */
+
+.positionCard::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 0;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    #b98936,
+    #e0c170
+  );
+
+  transition: width 0.45s ease;
+}
+
 
 .positionCard:hover {
-  transform: translateY(-5px);
-  border-color: var(--color-brass);
-  box-shadow: var(--shadow-glow);
+  transform: translateY(-8px);
+
+  border-color: rgba(180, 136, 57, 0.4);
+
+  box-shadow:
+    0 22px 55px rgba(8, 34, 56, 0.11);
 }
 
-.posTitle {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--color-white);
+
+.positionCard:hover::before {
+  width: 100%;
 }
+
+
+/* =========================================================
+   POSITION NUMBER
+   ========================================================= */
+
+.positionCard::after {
+  content: attr(data-number);
+
+  position: absolute;
+
+  right: 25px;
+  top: 20px;
+
+  color: rgba(8, 34, 56, 0.055);
+
+  font-size: 65px;
+
+  font-weight: 800;
+
+  line-height: 1;
+
+  letter-spacing: -0.08em;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   POSITION META
+   ========================================================= */
 
 .posMeta {
+  position: relative;
+
+  z-index: 2;
+
   display: flex;
+
+  align-items: center;
+
   justify-content: space-between;
-  font-size: 0.85rem;
-  color: var(--color-brass);
-  font-weight: 600;
+
+  gap: 15px;
+
+  padding-bottom: 19px;
+
+  border-bottom: 1px solid #e5eaed;
+
+  color: #a47b31;
+
+  font-size: 8px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.13em;
+
   text-transform: uppercase;
 }
 
+
+.posMeta span:last-child {
+  color: #7d8b92;
+}
+
+
+/* =========================================================
+   POSITION TITLE
+   ========================================================= */
+
+.posTitle {
+  position: relative;
+
+  z-index: 2;
+
+  margin: 27px 0 0;
+
+  color: #082238;
+
+  font-family: var(--font-accent);
+
+  font-size: 26px;
+
+  line-height: 1.15;
+
+  letter-spacing: -0.025em;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+   ========================================================= */
+
 .posDescription {
-  color: var(--color-text-muted-dark);
-  font-size: 0.95rem;
-  line-height: 1.6;
+  position: relative;
+
+  z-index: 2;
+
+  margin: 15px 0 0;
+
+  color: #667780;
+
+  font-size: 12px;
+
+  line-height: 1.8;
 }
 
-@media (max-width: 992px) {
-  .positionsGrid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-}
 
-/* Form Styling */
+/* =========================================================
+   APPLICATION AREA
+   ========================================================= */
+
 .formContainer {
-  max-width: 800px;
+  position: relative;
+
+  max-width: 950px;
+
   margin: 0 auto;
-  background: rgba(13, 27, 46, 0.6);
-  border: 1px solid rgba(212, 175, 55, 0.25);
-  border-radius: var(--radius-lg);
-  padding: 48px;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: var(--shadow-lg);
+
+  padding: 52px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #071d2c,
+      #051521
+    );
+
+  border: 1px solid rgba(212, 175, 55, 0.18);
+
+  box-shadow:
+    0 30px 70px rgba(4, 23, 37, 0.15);
+
+  overflow: hidden;
 }
 
-@media (max-width: 576px) {
-  .formContainer {
-    padding: 24px;
-  }
+
+/* Decorative background */
+
+.formContainer::before {
+  content: "";
+
+  position: absolute;
+
+  width: 400px;
+  height: 400px;
+
+  right: -220px;
+  bottom: -220px;
+
+  border: 1px solid rgba(212, 175, 55, 0.07);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 50px rgba(212, 175, 55, 0.012),
+    0 0 0 100px rgba(212, 175, 55, 0.008);
+
+  pointer-events: none;
 }
+
+
+.formContainer::after {
+  content: "OCEARIS";
+
+  position: absolute;
+
+  right: 40px;
+  top: 32px;
+
+  color: rgba(255, 255, 255, 0.025);
+
+  font-family: var(--font-accent);
+
+  font-size: 70px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.1em;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.formContainer form {
+  position: relative;
+
+  z-index: 2;
+}
+
 
 .formGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-bottom: 24px;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 27px;
+
+  margin-bottom: 30px;
 }
 
-@media (max-width: 768px) {
-  .formGrid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-}
 
 .formGroup {
   display: flex;
+
   flex-direction: column;
-  gap: 8px;
+
+  gap: 9px;
 }
+
 
 .formGroupFull {
   grid-column: 1 / -1;
+
   display: flex;
+
   flex-direction: column;
-  gap: 8px;
+
+  gap: 9px;
 }
 
+
+/* =========================================================
+   LABEL
+   ========================================================= */
+
 .label {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--color-text-light);
-  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.58);
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.15em;
+
   text-transform: uppercase;
 }
+
+
+/* =========================================================
+   INPUTS
+   ========================================================= */
 
 .input,
 .select,
 .textarea {
-  background: rgba(5, 14, 26, 0.6);
-  border: 1px solid rgba(27, 59, 95, 0.6);
-  color: var(--color-white);
-  padding: 12px 16px;
-  border-radius: var(--radius-sm);
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 14px 16px;
+
+  color: #ffffff;
+
+  background: rgba(255, 255, 255, 0.045);
+
+  border: 1px solid rgba(255, 255, 255, 0.11);
+
+  border-radius: 2px;
+
   outline: none;
-  font-size: 0.95rem;
-  transition: border-color var(--transition-fast);
+
+  font-family: inherit;
+
+  font-size: 13px;
+
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
 }
+
+
+.input::placeholder,
+.textarea::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+
+.input:hover,
+.select:hover,
+.textarea:hover {
+  border-color: rgba(212, 175, 55, 0.3);
+
+  background: rgba(255, 255, 255, 0.055);
+}
+
 
 .input:focus,
 .select:focus,
 .textarea:focus {
-  border-color: var(--color-brass);
-  box-shadow: 0 0 10px rgba(212, 175, 55, 0.15);
+  border-color: #c99a42;
+
+  background: rgba(255, 255, 255, 0.065);
+
+  box-shadow:
+    0 0 0 3px rgba(212, 175, 55, 0.08);
 }
 
-.textarea {
-  resize: vertical;
-  min-height: 120px;
+
+/* Select */
+
+.select {
+  cursor: pointer;
 }
+
+
+.select option {
+  color: #ffffff;
+
+  background: #071b2a;
+}
+
+
+/* Textarea */
+
+.textarea {
+  min-height: 145px;
+
+  resize: vertical;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   SUBMIT BUTTON
+   ========================================================= */
 
 .submitBtn {
   width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
   justify-content: center;
-  margin-top: 12px;
+
+  gap: 15px;
+
+  margin-top: 5px;
+
+  padding: 16px 25px;
+
+  border: 1px solid #c99a42;
+
+  color: #061725;
+
+  background: linear-gradient(
+    110deg,
+    #c99a42,
+    #e3c574
+  );
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.15em;
+
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    opacity 0.3s ease;
 }
+
+
+.submitBtn:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 12px 30px rgba(212, 175, 55, 0.2);
+}
+
+
+.submitBtn:disabled {
+  opacity: 0.55;
+
+  cursor: not-allowed;
+
+  transform: none;
+
+  box-shadow: none;
+}
+
+
+/* =========================================================
+   SUCCESS
+   ========================================================= */
 
 .successAlert {
-  background: rgba(212, 175, 55, 0.1);
-  border: 1px solid var(--color-brass);
-  color: var(--color-white);
-  padding: 24px;
-  border-radius: var(--radius-md);
-  margin-bottom: 32px;
+  position: relative;
+
+  z-index: 3;
+
+  margin-bottom: 30px;
+
+  padding: 25px;
+
   text-align: center;
+
+  background: rgba(212, 175, 55, 0.07);
+
+  border: 1px solid rgba(212, 175, 55, 0.4);
 }
+
 
 .successTitle {
-  color: var(--color-brass);
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 8px;
+  margin-bottom: 9px;
+
+  color: #d7ae57;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.16em;
+
   text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
+
 .successText {
-  font-size: 0.95rem;
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.62);
+
+  font-size: 12px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   ERROR
+   ========================================================= */
+
+.errorAlert {
+  position: relative;
+
+  z-index: 3;
+
+  margin-bottom: 25px;
+
+  padding: 15px 18px;
+
+  text-align: center;
+
+  background: rgba(239, 68, 68, 0.07);
+
+  border: 1px solid rgba(239, 68, 68, 0.45);
+}
+
+
+.errorAlert p {
+  margin: 0;
+
+  color: rgba(255, 220, 220, 0.8);
+
+  font-size: 12px;
+
   line-height: 1.6;
 }
 
-.errorAlert {
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgb(239, 68, 68);
-  color: var(--color-white);
-  padding: 16px;
-  border-radius: var(--radius-sm);
-  margin-bottom: 24px;
-  font-size: 0.95rem;
-  text-align: center;
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 992px) {
+
+  .positionsGrid {
+    grid-template-columns: 1fr;
+
+    max-width: 700px;
+
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .positionCard {
+    min-height: auto;
+  }
+
+  .formContainer {
+    max-width: 800px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  .header {
+    min-height: 450px;
+
+    padding: 130px 0 85px;
+  }
+
+  .header h1 {
+    font-size: 46px;
+  }
+
+  .header p {
+    padding: 0 15px;
+
+    font-size: 14px;
+  }
+
+
+  .careersSection {
+    padding: 80px 0 90px;
+  }
+
+
+  .sectionHeader {
+    margin-bottom: 42px;
+  }
+
+
+  .sectionTitle {
+    font-size: 36px;
+  }
+
+
+  .positionsGrid {
+    gap: 18px;
+
+    margin-bottom: 80px;
+  }
+
+
+  .positionCard {
+    padding: 27px;
+  }
+
+
+  .formContainer {
+    padding: 32px 23px;
+  }
+
+
+  .formGrid {
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+  }
+
+
+  .formGroupFull {
+    grid-column: auto;
+  }
+
+
+  .formContainer::after {
+    right: 20px;
+
+    font-size: 45px;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+  .header h1 {
+    font-size: 40px;
+  }
+
+  .sectionTitle {
+    font-size: 32px;
+  }
+
+  .posTitle {
+    font-size: 23px;
+  }
+
+  .formContainer {
+    padding: 27px 18px;
+  }
 }

@@ -9,22 +9,22 @@ export const metadata = {
 export default function AboutPage() {
   const milestones = [
     {
-      year: "1995",
+      year: "2014",
       title: "Company Founded",
       text: "Ocearis Alliance is established in Singapore with a small fleet of 4 dry bulk carriers, targeting safe and regional cargo transits.",
     },
     {
-      year: "2004",
+      year: "2018",
       title: "Global Expansion",
       text: "Opened offices in Hong Kong, Mumbai, and London. Diversified fleet management into product tankers and cellular container ships.",
     },
     {
-      year: "2012",
+      year: "2020",
       title: "Maritime Academy Launch",
       text: "Inaugurated our world-class marine simulator academy, providing certified cadet programs and chief engineer refreshers.",
     },
     {
-      year: "2020",
+      year: "2026",
       title: "Decarbonization Initiative",
       text: "Launched the Green Horizon fleet upgrade project, aiming for 40% carbon intensity reductions in compliance with IMO goals.",
     },
@@ -37,7 +37,7 @@ export default function AboutPage() {
         <div className="container">
           <h1>About Ocearis Alliance</h1>
           <p>
-            An elite crew and technical ship management partner navigating global oceans with unmatched safety standards since 1995.
+            An elite crew and technical ship management partner navigating global oceans with unmatched safety standards since 2014.
           </p>
         </div>
       </section>
@@ -46,7 +46,7 @@ export default function AboutPage() {
       <section className={styles.aboutSection}>
         <div className="container">
           {/* Block 1 */}
-          <div className={styles.contentBlock}>
+          {/* <div className={styles.contentBlock}>
             <div className={styles.textContent}>
               <span className={styles.subtitle}>Who We Are</span>
               <h2 className={styles.title}>Global Leaders in Ship Management</h2>
@@ -64,10 +64,10 @@ export default function AboutPage() {
                 loading="lazy"
               />
             </div>
-          </div>
+          </div> */}
 
           {/* Block 2 */}
-          <div className={styles.contentBlock}>
+          {/* <div className={styles.contentBlock}>
             <div className={styles.textContent}>
               <span className={styles.subtitle}>Safety First</span>
               <h2 className={styles.title}>Our Commitment to ESG & Safety</h2>
@@ -85,32 +85,72 @@ export default function AboutPage() {
                 loading="lazy"
               />
             </div>
-          </div>
+          </div> */}
         </div>
       </section>
 
       {/* Timeline Section */}
-      <section className={styles.timelineSection}>
-        <div className="container">
-          <div className={styles.timelineHeader}>
-            <span className={styles.subtitle}>Milestones</span>
-            <h2 className={styles.title} style={{ textAlign: "center" }}>Our Journey So Far</h2>
+      {/* Premium Maritime Timeline */}
+<section className={`${styles.timelineSection} maritime-premium-timeline`}>
+  <div className="container maritime-timeline-container">
+
+    <div className="maritime-timeline-header">
+      <span className="maritime-timeline-eyebrow">
+        Our Legacy
+      </span>
+
+      <h1 className="">
+        Our Journey So Far
+      </h1>
+
+      <p className="maritime-timeline-description">
+        From our first voyage to a growing global maritime presence,
+        every milestone reflects our commitment to excellence, safety,
+        and long-term partnerships.
+      </p>
+    </div>
+
+    <div className="maritime-timeline">
+
+      <div className="maritime-timeline-line"></div>
+
+      {milestones.map((item, idx) => (
+        <div
+          key={idx}
+          className={`maritime-timeline-item ${
+            idx % 2 === 0
+              ? "maritime-timeline-left"
+              : "maritime-timeline-right"
+          }`}
+        >
+          <div className="maritime-timeline-marker">
+            <span></span>
           </div>
 
-          <div className={styles.timeline}>
-            {milestones.map((item, idx) => (
-              <div key={idx} className={styles.timelineItem}>
-                <span className={styles.timelineDot}></span>
-                <div className={styles.timelineYear}>{item.year}</div>
-                <div className={styles.timelineContent}>
-                  <h4>{item.title}</h4>
-                  <p>{item.text}</p>
-                </div>
-              </div>
-            ))}
+          <div className="maritime-timeline-year">
+            {item.year}
+          </div>
+
+          <div className="maritime-timeline-card">
+            <div className="maritime-timeline-card-number">
+              {String(idx + 1).padStart(2, "0")}
+            </div>
+
+            <div className="maritime-timeline-card-content">
+              <h4>{item.title}</h4>
+              <p>{item.text}</p>
+            </div>
+
+            <div className="maritime-timeline-card-arrow">
+              →
+            </div>
           </div>
         </div>
-      </section>
+      ))}
+
+    </div>
+  </div>
+</section>
     </div>
   );
 }

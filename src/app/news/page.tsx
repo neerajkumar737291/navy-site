@@ -1,92 +1,293 @@
 import React from "react";
+import Link from "next/link";
 import { ArrowRight, Calendar } from "@/components/Icons";
+import { getPublishedPosts } from "@/lib/posts";
 import styles from "./News.module.css";
 
 export const metadata = {
   title: "News & Insights | Ocearis Alliance Maritime Intelligence",
-  description: "Stay up-to-date with maritime industry trends, global shipping regulations, green propulsion technology, and simulator upgrades.",
+  description:
+    "Stay up-to-date with maritime industry trends, global shipping regulations, green propulsion technology, and simulator upgrades.",
 };
 
-export default function NewsPage() {
-  const articles = [
-    {
-      category: "Sustainability",
-      date: "July 24, 2026",
-      title: "Decarbonizing the Seas: Navigating the EU ETS & Alternative Fuels",
-      excerpt: "An in-depth analysis of how shipowners are complying with the newly expanded EU Emissions Trading System using biofuel mixtures and rotor-sail configurations.",
-      imageUrl: "https://images.unsplash.com/photo-1473876613947-aa72832c02e1?auto=format&fit=crop&q=80&w=600",
-    },
-    {
-      category: "Technology",
-      date: "July 18, 2026",
-      title: "Smart Fleets: Integrating AI in Route Planning and Vessel Operations",
-      excerpt: "How real-time satellite data and AI weather forecasting algorithms are saving managed fleets up to 8% in heavy fuel oil consumption per voyage.",
-      imageUrl: "https://images.unsplash.com/photo-1518152006812-cdab29b069a8?auto=format&fit=crop&q=80&w=600",
-    },
-    {
-      category: "Academy",
-      date: "June 29, 2026",
-      title: "Ocearis Upgrades Singapore Academy with Wärtsilä Simulators",
-      excerpt: "Our state-of-the-art navigation academy has installed a dual bridge simulator system to prepare officers for extreme polar and heavy traffic conditions.",
-      imageUrl: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=600",
-    },
-    {
-      category: "Operations",
-      date: "June 12, 2026",
-      title: "Managing Geopolitical Risks & Crew Safety in Chokepoint Transits",
-      excerpt: "A practical guide for Chief Officers and ship operators navigating safety protocols in international canals, strait crossings, and high-risk zones.",
-      imageUrl: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&q=80&w=600",
-    },
-  ];
+export const revalidate = 0;
+
+function formatDate(iso: string) {
+  return new Date(iso).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+export default async function NewsPage() {
+  const posts = await getPublishedPosts();
+  const featuredArticle = posts[0];
+  const remainingArticles = posts.slice(1);
 
   return (
-    <div>
-      {/* Header Banner */}
+    <main className={styles.page}>
+
+      {/* =====================================================
+          HEADER
+      ===================================================== */}
+
       <section className={styles.header}>
-        <div className="container">
-          <h1>News & Insights</h1>
-          <p>
-            Expert maritime analysis, fleet performance insights, environmental regulatory updates, and academy announcements.
-          </p>
-        </div>
-      </section>
 
-      {/* News Grid */}
-      <section className={styles.newsContainer}>
-        <div className="container">
-          <div className={styles.newsGrid}>
-            {articles.map((article, idx) => (
-              <article key={idx} className={styles.newsCard}>
-                {/* News Image */}
-                <div className={styles.imageWrapper}>
-                  <img
-                    src={article.imageUrl}
-                    alt={article.title}
-                    loading="lazy"
-                  />
-                </div>
+        <div className={styles.headerGlow}></div>
 
-                {/* News Details */}
-                <div className={styles.cardContent}>
-                  <div className={styles.meta}>
-                    <span>{article.category}</span>
-                    <span className={styles.date} style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
-                      <Calendar size={12} />
-                      {article.date}
-                    </span>
-                  </div>
-                  <h2 className={styles.newsTitle}>{article.title}</h2>
-                  <p className={styles.newsExcerpt}>{article.excerpt}</p>
-                  <div className={styles.readMoreBtn}>
-                    <span>Read Article</span>
-                    <ArrowRight size={14} />
-                  </div>
-                </div>
-              </article>
-            ))}
+        <div className="container">
+
+          <div className={styles.headerContent}>
+
+            <div className={styles.eyebrow}>
+              <span></span>
+              Maritime Intelligence
+              <span></span>
+            </div>
+
+            <h1>
+              News &
+              <em> Insights</em>
+            </h1>
+
+            <p>
+              Expert maritime analysis, fleet performance insights,
+              environmental regulatory updates, and academy
+              announcements from across the global shipping industry.
+            </p>
+
           </div>
+
         </div>
+
+        <div className={styles.headerBottom}>
+          <span>OCEARIS ALLIANCE</span>
+          <span>MARITIME INTELLIGENCE &amp; INSIGHTS</span>
+        </div>
+
       </section>
-    </div>
+
+
+      {/* =====================================================
+          NEWS CONTENT
+      ===================================================== */}
+
+      <section className={styles.newsContainer}>
+
+        <div className="container">
+
+          {/* Section intro */}
+
+          <div className={styles.sectionIntro}>
+
+            <div>
+              <span>FROM THE BRIDGE</span>
+
+              <h2>
+                Latest Maritime
+                <em> Perspectives</em>
+              </h2>
+            </div>
+
+            <p>
+              Insights from our maritime professionals on the
+              technologies, regulations, and operational challenges
+              shaping the future of global shipping.
+            </p>
+
+          </div>
+
+
+          {!featuredArticle && (
+            <p style={{ color: "var(--color-text-muted-dark)" }}>
+              No articles published yet. Check back soon.
+            </p>
+          )}
+
+
+          {/* =================================================
+              FEATURED ARTICLE
+          ================================================= */}
+
+          {featuredArticle && (
+            <Link href={`/news/${featuredArticle.slug}`} className={styles.featuredCard}>
+
+              <div className={styles.featuredImage}>
+
+                <img
+                  src={featuredArticle.coverImage}
+                  alt={featuredArticle.title}
+                />
+
+                <div className={styles.featuredOverlay}></div>
+
+                <span className={styles.featuredNumber}>
+                  01
+                </span>
+
+                <span className={styles.featuredBadge}>
+                  Featured Insight
+                </span>
+
+              </div>
+
+
+              <div className={styles.featuredContent}>
+
+                <div className={styles.meta}>
+
+                  <span className={styles.category}>
+                    {featuredArticle.category}
+                  </span>
+
+                  <span className={styles.date}>
+                    <Calendar size={13} />
+                    {formatDate(featuredArticle.publishedAt)}
+                  </span>
+
+                </div>
+
+
+                <h2>
+                  {featuredArticle.title}
+                </h2>
+
+
+                <div className={styles.featuredLine}></div>
+
+
+                <p>
+                  {featuredArticle.excerpt}
+                </p>
+
+                <span className={styles.readMore}>
+                  Read Full Story
+                  <ArrowRight size={16} />
+                </span>
+
+              </div>
+
+            </Link>
+          )}
+
+
+          {/* =================================================
+              ARTICLE GRID
+          ================================================= */}
+
+          {remainingArticles.length > 0 && (
+            <>
+              <div className={styles.gridHeader}>
+
+                <span>MORE INSIGHTS</span>
+
+                <div></div>
+
+              </div>
+
+
+              <div className={styles.newsGrid}>
+
+                {remainingArticles.map((article, idx) => (
+
+                  <Link
+                    href={`/news/${article.slug}`}
+                    key={article.slug}
+                    className={styles.newsCard}
+                  >
+
+                    <div className={styles.imageWrapper}>
+
+                      <img
+                        src={article.coverImage}
+                        alt={article.title}
+                        loading="lazy"
+                      />
+
+                      <div className={styles.imageOverlay}></div>
+
+                      <span className={styles.cardNumber}>
+                        {String(idx + 2).padStart(2, "0")}
+                      </span>
+
+                      <span className={styles.cardCategory}>
+                        {article.category}
+                      </span>
+
+                    </div>
+
+
+                    <div className={styles.cardContent}>
+
+                      <div className={styles.date}>
+                        <Calendar size={12} />
+                        {formatDate(article.publishedAt)}
+                      </div>
+
+                      <h3>
+                        {article.title}
+                      </h3>
+
+                      <p>
+                        {article.excerpt}
+                      </p>
+
+                      <span className={styles.cardLink}>
+                        Read More
+                        <ArrowRight size={14} />
+                      </span>
+
+                    </div>
+
+                  </Link>
+
+                ))}
+
+              </div>
+            </>
+          )}
+
+        </div>
+
+      </section>
+
+
+      {/* =====================================================
+          BOTTOM CTA
+      ===================================================== */}
+
+      <section className={styles.bottomCta}>
+
+        <div className="container">
+
+          <div className={styles.bottomCtaInner}>
+
+            <div>
+
+              <span>STAY AHEAD OF THE CURRENT</span>
+
+              <h2>
+                Explore the future
+                <em> of maritime.</em>
+              </h2>
+
+            </div>
+
+            <Link
+              href="/contact"
+              className={styles.ctaButton}
+            >
+              Speak With Our Team
+              <ArrowRight size={17} />
+            </Link>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
   );
 }

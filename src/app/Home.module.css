@@ -1,289 +1,1553 @@
+/* =========================================================
+   OCEARIS ALLIANCE
+   PREMIUM HOMEPAGE
+   ========================================================= */
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
 .hero {
   position: relative;
+
   min-height: 100vh;
+
   display: flex;
   align-items: center;
-  background:
-    linear-gradient(90deg, rgba(5, 14, 26, 0.82) 0%, rgba(5, 14, 26, 0.4) 48%, rgba(5, 14, 26, 0.82) 100%),
-    radial-gradient(circle at 70% 30%, rgba(212, 175, 55, 0.16) 0%, rgba(5, 14, 26, 0.02) 35%),
-    url('/navy-img-1.jpeg') no-repeat center center/cover;
-  padding-top: 100px;
+
+  padding: 120px 0 110px;
+
   overflow: hidden;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 13, 24, 0.55) 0%,
+      rgba(3, 13, 24, 0.30) 42%,
+      rgba(3, 13, 24, 0.10) 72%,
+      rgba(3, 13, 24, 0.35) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(3, 13, 24, 0.02),
+      rgba(3, 13, 24, 0.20)
+    ),
+    url("/navy-home-hero-2.png") center center / cover no-repeat;
 }
+
+
+/* cinematic overlay */
 
 .heroOverlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(180deg, rgba(5, 14, 26, 0.18) 0%, rgba(5, 14, 26, 0.55) 100%);
+
+  inset: 0;
+
   z-index: 1;
+
+  background:
+    radial-gradient(
+      circle at 68% 38%,
+      rgba(212, 175, 55, 0.06),
+      transparent 30%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 55%,
+      rgba(3, 13, 24, 0.18) 100%
+    );
+
+  pointer-events: none;
 }
+
+
+/* subtle grid */
+
+.hero::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 1;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px
+    );
+
+  background-size: 90px 90px;
+
+  mask-image: linear-gradient(
+    90deg,
+    black,
+    transparent 75%
+  );
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   HERO CONTENT
+   ========================================================= */
 
 .heroContent {
   position: relative;
-  z-index: 2;
-  max-width: 700px;
+
+  z-index: 3;
+
+  width: min(700px, 100%);
+
   display: flex;
+
   flex-direction: column;
+
   gap: 24px;
 }
 
+
+/* eyebrow */
+
 .subtitle {
-  color: var(--color-brass);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  font-size: 0.95rem;
-  display: flex;
+  display: inline-flex;
+
   align-items: center;
-  gap: 10px;
+
+  gap: 13px;
+
+  width: fit-content;
+
+  color: #d4aa51;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.24em;
+
+  text-transform: uppercase;
 }
+
+
+.subtitle::before {
+  content: "";
+
+  width: 38px;
+  height: 1px;
+
+  background: #d4aa51;
+}
+
+
+/* title */
 
 .title {
+  max-width: 760px;
+
+  margin: 0;
+
+  color: #ffffff;
+
   font-family: var(--font-accent);
-  font-size: 4.5rem;
-  line-height: 1.1;
-  color: var(--color-white);
+
+  font-size: clamp(48px, 6vw, 78px);
+
+  font-weight: 600;
+
+  line-height: 1.02;
+
+  letter-spacing: -0.045em;
 }
+
 
 .title span {
-  color: var(--color-brass);
-  background: var(--grad-brass);
+  background: linear-gradient(
+    105deg,
+    #c9993e,
+    #f0d28a
+  );
+
   -webkit-background-clip: text;
+  background-clip: text;
+
   -webkit-text-fill-color: transparent;
+
+  color: transparent;
 }
 
+
+/* description */
+
 .description {
-  color: var(--color-text-muted-dark);
-  font-size: 1.2rem;
-  line-height: 1.7;
+  max-width: 590px;
+
+  margin: 0;
+
+  color: rgba(224, 237, 244, 0.72);
+
+  font-size: 15px;
+
+  line-height: 1.9;
 }
+
+
+/* buttons */
 
 .btnGroup {
   display: flex;
-  gap: 16px;
-  margin-top: 12px;
+
+  align-items: center;
+
+  gap: 13px;
+
+  margin-top: 9px;
 }
 
-@media (max-width: 768px) {
-  .title {
-    font-size: 3rem;
-  }
-  .btnGroup {
-    flex-direction: column;
-    gap: 12px;
-  }
+
+/* =========================================================
+   HERO DECORATIVE LINE
+   ========================================================= */
+
+.heroContent::after {
+  content: "";
+
+  width: 100px;
+  height: 1px;
+
+  margin-top: 7px;
+
+  background: linear-gradient(
+    90deg,
+    #d4aa51,
+    transparent
+  );
+
+  opacity: 0.7;
 }
 
-/* Stats Section */
+
+/* =========================================================
+   STATS
+   ========================================================= */
+
 .statsSection {
-  background-color: var(--color-navy-deep);
   position: relative;
-  z-index: 2;
-  margin-top: -60px;
-  padding-bottom: 80px;
+
+  z-index: 5;
+
+  margin-top: -55px;
+
+  padding: 0 0 25px;
+
+  background: transparent;
 }
+
 
 .statsGrid {
   display: grid;
+
   grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+
+  gap: 14px;
 }
+
+
+/* =========================================================
+   STAT CARD
+   ========================================================= */
 
 .statCard {
-  background: rgba(13, 27, 46, 0.6);
-  border: 1px solid rgba(212, 175, 55, 0.2);
-  border-radius: var(--radius-md);
-  padding: 32px 24px;
-  text-align: center;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: var(--shadow-md);
-  transition: transform var(--transition-normal), border-color var(--transition-normal);
+  position: relative;
+
+  min-height: 225px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 32px 20px;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.98),
+      rgba(244, 247, 248, 0.96)
+    );
+
+  border: 1px solid rgba(8, 34, 56, 0.1);
+
+  box-shadow:
+    0 20px 45px rgba(3, 20, 34, 0.13);
+
+  transition:
+    transform 0.45s cubic-bezier(.2,.8,.2,1),
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
 }
+
+
+.statCard::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 100%;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #c99a42,
+    transparent
+  );
+
+  transform: scaleX(0);
+
+  transition: transform 0.45s ease;
+}
+
+
+.statCard::after {
+  content: "";
+
+  position: absolute;
+
+  width: 160px;
+  height: 160px;
+
+  right: -90px;
+  bottom: -90px;
+
+  border: 1px solid rgba(8, 34, 56, 0.05);
+
+  border-radius: 50%;
+}
+
 
 .statCard:hover {
-  transform: translateY(-5px);
-  border-color: var(--color-brass);
-  box-shadow: var(--shadow-glow);
+  transform: translateY(-9px);
+
+  border-color: rgba(184, 139, 58, 0.35);
+
+  box-shadow:
+    0 28px 55px rgba(3, 20, 34, 0.16);
 }
 
-.statNumber {
-  font-family: var(--font-accent);
-  font-size: 3rem;
-  font-weight: 700;
-  color: var(--color-brass);
-  margin-bottom: 8px;
+
+.statCard:hover::before {
+  transform: scaleX(1);
 }
 
-.statLabel {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--color-text-light);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
 
-@media (max-width: 992px) {
-  .statsGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 576px) {
-  .statsGrid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Pillars Section */
-.pillarsSection {
-  background: linear-gradient(180deg, var(--color-navy-deep) 0%, var(--color-navy-mid) 100%);
+.statIconWrapper {
   position: relative;
-}
 
-.sectionHeader {
-  text-align: center;
-  max-width: 600px;
-  margin: 0 auto 60px auto;
+  z-index: 2;
+
+  width: 55px;
+  height: 55px;
+
   display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
 
-.sectionSubtitle {
-  color: var(--color-brass);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  font-size: 0.9rem;
-}
-
-.sectionTitle {
-  font-family: var(--font-accent);
-  font-size: 2.75rem;
-  color: var(--color-white);
-}
-
-.pillarsGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-}
-
-.pillarCard {
-  background-color: rgba(5, 14, 26, 0.5);
-  border: 1px solid rgba(27, 59, 95, 0.4);
-  padding: 40px 32px;
-  border-radius: var(--radius-lg);
-  transition: all var(--transition-normal);
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.pillarCard:hover {
-  transform: translateY(-8px);
-  border-color: rgba(212, 175, 55, 0.4);
-  background-color: rgba(13, 27, 46, 0.6);
-  box-shadow: var(--shadow-lg);
-}
-
-.iconWrapper {
-  width: 60px;
-  height: 60px;
-  border-radius: var(--radius-md);
-  background: rgba(212, 175, 55, 0.1);
-  color: var(--color-brass);
-  display: flex;
   align-items: center;
   justify-content: center;
-  transition: all var(--transition-normal);
+
+  margin-bottom: 17px;
+
+  color: #ae8134;
+
+  border: 1px solid rgba(174, 129, 52, 0.28);
+
+  border-radius: 50%;
+
+  background: rgba(174, 129, 52, 0.055);
+
+  transition:
+    transform 0.45s ease,
+    background 0.45s ease,
+    color 0.45s ease;
 }
 
-.pillarCard:hover .iconWrapper {
-  background: var(--grad-brass);
-  color: var(--color-navy-deep);
-  box-shadow: var(--shadow-glow);
+
+.statCard:hover .statIconWrapper {
+  transform: rotate(-8deg) scale(1.06);
+
+  color: #071b29;
+
+  background: linear-gradient(
+    135deg,
+    #c99a42,
+    #e3c574
+  );
 }
 
-.pillarTitle {
-  font-size: 1.4rem;
-  font-weight: 600;
-  color: var(--color-white);
-}
 
-.pillarText {
-  color: var(--color-text-muted-dark);
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
-
-.learnMore {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--color-brass);
-  margin-top: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.learnMore svg {
-  transition: transform var(--transition-fast);
-}
-
-.pillarCard:hover .learnMore svg {
-  transform: translateX(4px);
-}
-
-@media (max-width: 992px) {
-  .pillarsGrid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-}
-
-/* Call to Action Banner */
-.ctaSection {
-  background: radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.15) 0%, rgba(5, 14, 26, 0) 60%),
-              url('https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover;
+.statNumber {
   position: relative;
+
+  z-index: 2;
+
+  margin: 0;
+
+  color: #082238;
+
+  font-family: var(--font-accent);
+
+  font-size: clamp(38px, 4vw, 52px);
+
+  font-weight: 700;
+
+  line-height: 1;
+
+  letter-spacing: -0.045em;
+}
+
+
+.statLabel {
+  position: relative;
+
+  z-index: 2;
+
+  margin-top: 11px;
+
+  color: #74828a;
+
+  font-size: 8px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.17em;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   OPERATIONS SECTION
+   ========================================================= */
+
+.pillarsSection {
+  position: relative;
+
+  padding: 120px 0 125px;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(28, 111, 151, 0.14),
+      transparent 27%
+    ),
+    radial-gradient(
+      circle at 88% 80%,
+      rgba(212, 175, 55, 0.055),
+      transparent 25%
+    ),
+    linear-gradient(
+      145deg,
+      #031521,
+      #06243a 60%,
+      #041724
+    );
+}
+
+
+.pillarsSection::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px
+    );
+
+  background-size: 75px 75px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black,
+    transparent 90%
+  );
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   OPERATIONS HEADER
+   ========================================================= */
+
+.ocearis-operations-header {
+  position: relative;
+
+  z-index: 2;
+
+  max-width: 760px;
+
+  margin: 0 auto 70px;
+
   text-align: center;
 }
+
+
+.ocearis-operations-eyebrow {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  margin-bottom: 19px;
+
+  color: #d3a84f;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.23em;
+
+  text-transform: uppercase;
+}
+
+
+.ocearis-operations-eyebrow span {
+  width: 27px;
+  height: 1px;
+
+  background: #d3a84f;
+}
+
+
+.ocearis-operations-title {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-family: var(--font-accent);
+
+  font-size: clamp(38px, 5vw, 57px);
+
+  line-height: 1.03;
+
+  letter-spacing: -0.045em;
+}
+
+
+.ocearis-operations-title em {
+  display: block;
+
+  font-style: normal;
+}
+
+
+.ocearis-operations-title em:last-child {
+  color: #d4aa51;
+}
+
+
+.ocearis-operations-description {
+  max-width: 600px;
+
+  margin: 24px auto 0;
+
+  color: rgba(220, 235, 243, 0.58);
+
+  font-size: 13px;
+
+  line-height: 1.85;
+}
+
+
+/* =========================================================
+   OPERATIONS GRID
+   ========================================================= */
+
+.ocearis-operations-grid {
+  position: relative;
+
+  z-index: 2;
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 18px;
+
+  max-width: 1180px;
+
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   OPERATION CARD
+   ========================================================= */
+
+.ocearis-operation-card {
+  position: relative;
+
+  min-height: 390px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  padding: 34px;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.045),
+      rgba(255, 255, 255, 0.018)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.085);
+
+  transition:
+    transform 0.45s cubic-bezier(.2,.8,.2,1),
+    border-color 0.45s ease,
+    background 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+
+.ocearis-operation-card::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 100%;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #c99a42,
+    transparent
+  );
+
+  transform: scaleX(0);
+
+  transition: transform 0.45s ease;
+}
+
+
+.ocearis-operation-card:hover {
+  transform: translateY(-10px);
+
+  border-color: rgba(212, 175, 55, 0.34);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.065),
+      rgba(255, 255, 255, 0.025)
+    );
+
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.25);
+}
+
+
+.ocearis-operation-card:hover::before {
+  transform: scaleX(1);
+}
+
+
+/* featured */
+
+.ocearis-operation-featured {
+  transform: translateY(-18px);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(212, 175, 55, 0.085),
+      rgba(255, 255, 255, 0.025)
+    );
+
+  border-color: rgba(212, 175, 55, 0.22);
+}
+
+
+.ocearis-operation-featured:hover {
+  transform: translateY(-27px);
+}
+
+
+/* =========================================================
+   OPERATION TOP
+   ========================================================= */
+
+.ocearis-operation-top {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 50px;
+}
+
+
+.ocearis-operation-number {
+  color: rgba(255, 255, 255, 0.27);
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.15em;
+}
+
+
+.ocearis-operation-icon {
+  width: 57px;
+  height: 57px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  color: #d4aa51;
+
+  border: 1px solid rgba(212, 175, 55, 0.3);
+
+  border-radius: 50%;
+
+  background: rgba(212, 175, 55, 0.06);
+
+  transition:
+    transform 0.45s ease,
+    background 0.45s ease,
+    color 0.45s ease;
+}
+
+
+.ocearis-operation-card:hover
+.ocearis-operation-icon {
+  transform: rotate(-8deg);
+
+  color: #071a28;
+
+  background: linear-gradient(
+    135deg,
+    #c99a42,
+    #e4c679
+  );
+}
+
+
+/* =========================================================
+   OPERATION CONTENT
+   ========================================================= */
+
+.ocearis-operation-content {
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+
+  flex-direction: column;
+
+  flex-grow: 1;
+}
+
+
+.ocearis-operation-label {
+  margin-bottom: 12px;
+
+  color: #b68b3c;
+
+  font-size: 8px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.18em;
+
+  text-transform: uppercase;
+}
+
+
+.ocearis-operation-content h3 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-family: var(--font-accent);
+
+  font-size: 29px;
+
+  line-height: 1.12;
+
+  letter-spacing: -0.03em;
+}
+
+
+.ocearis-operation-content p {
+  margin: 18px 0 0;
+
+  color: rgba(218, 233, 241, 0.56);
+
+  font-size: 12px;
+
+  line-height: 1.85;
+}
+
+
+/* watermark */
+
+.ocearis-operation-watermark {
+  position: absolute;
+
+  right: -15px;
+  bottom: -35px;
+
+  color: rgba(255, 255, 255, 0.025);
+
+  font-size: 190px;
+
+  font-weight: 800;
+
+  line-height: 1;
+
+  letter-spacing: -0.1em;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   CTA
+   ========================================================= */
+
+.ctaSection {
+  position: relative;
+
+  padding: 120px 0;
+
+  overflow: hidden;
+
+  text-align: center;
+
+  background:
+    radial-gradient(
+      circle at 20% 50%,
+      rgba(212, 175, 55, 0.13),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 80% 50%,
+      rgba(19, 101, 139, 0.18),
+      transparent 35%
+    ),
+    #03131f;
+}
+
+
+/* background image */
+
+.ctaSection::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    url("https://images.unsplash.com/photo-1543779296-1039a05f924a?w=1600&auto=format&fit=crop&q=80")
+    center / cover no-repeat;
+
+  opacity: 0.14;
+
+  mix-blend-mode: luminosity;
+}
+
 
 .ctaOverlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(5, 14, 26, 0.92);
+
+  inset: 0;
+
   z-index: 1;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 19, 31, 0.97),
+      rgba(3, 19, 31, 0.88),
+      rgba(3, 19, 31, 0.97)
+    );
 }
+
+
+/* =========================================================
+   CTA CONTENT
+   ========================================================= */
 
 .ctaContent {
   position: relative;
-  z-index: 2;
+
+  z-index: 3;
+
   max-width: 800px;
+
   margin: 0 auto;
+
   display: flex;
+
   flex-direction: column;
+
   align-items: center;
-  gap: 24px;
+
+  gap: 22px;
 }
 
-.ctaContent .sectionTitle {
+
+.ocearis-cta-icon {
+  width: 74px;
+  height: 74px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  color: #d4aa51;
+
+  border: 1px solid rgba(212, 175, 55, 0.34);
+
+  border-radius: 50%;
+
+  background: rgba(212, 175, 55, 0.045);
+
+  box-shadow:
+    0 0 0 12px rgba(212, 175, 55, 0.018);
+
+  transition:
+    transform 0.6s ease;
+}
+
+
+.ctaContent:hover .ocearis-cta-icon {
+  transform: rotate(-12deg);
+}
+
+
+.ocearis-cta-eyebrow {
+  color: #d4aa51;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.23em;
+
+  text-transform: uppercase;
+}
+
+
+.ctaContent h1 {
+  margin: 0;
+
+  color: #ffffff;
+
   font-family: var(--font-accent);
-  font-size: 3rem;
+
+  font-size: clamp(42px, 5vw, 62px);
+
+  line-height: 1.04;
+
+  letter-spacing: -0.045em;
 }
 
-.ctaContent p {
-  color: var(--color-text-muted-dark);
-  font-size: 1.15rem;
-  max-width: 600px;
+
+.ctaContent h1 span {
+  color: #d4aa51;
+}
+
+
+.ocearis-cta-line {
+  width: 60px;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d4aa51,
+    transparent
+  );
+}
+
+
+.ocearis-cta-description {
+  max-width: 610px;
+
+  margin: 0;
+
+  color: rgba(218, 233, 241, 0.58);
+
+  font-size: 14px;
+
+  line-height: 1.9;
+}
+
+
+/* =========================================================
+   CTA BUTTONS
+   ========================================================= */
+
+.ocearis-cta-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  margin-top: 8px;
+}
+
+
+.ocearis-cta-primary,
+.ocearis-cta-secondary {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 22px;
+
+  min-width: 210px;
+
+  padding: 16px 21px;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.13em;
+
+  text-transform: uppercase;
+
+  text-decoration: none;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+
+.ocearis-cta-primary {
+  color: #071927;
+
+  background: linear-gradient(
+    110deg,
+    #c99a42,
+    #e4c679
+  );
+
+  border: 1px solid #c99a42;
+}
+
+
+.ocearis-cta-primary:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 14px 32px rgba(212, 175, 55, 0.2);
+}
+
+
+.ocearis-cta-secondary {
+  color: rgba(255, 255, 255, 0.8);
+
+  background: rgba(255, 255, 255, 0.025);
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+
+.ocearis-cta-secondary:hover {
+  transform: translateY(-3px);
+
+  color: #d4aa51;
+
+  border-color: rgba(212, 175, 55, 0.45);
+
+  background: rgba(212, 175, 55, 0.05);
+}
+
+
+.ocearis-cta-arrow {
+  color: #d4aa51;
+
+  font-size: 16px;
+
+  transition:
+    transform 0.3s ease;
+}
+
+
+.ocearis-cta-primary:hover
+.ocearis-cta-arrow,
+.ocearis-cta-secondary:hover
+.ocearis-cta-arrow {
+  transform: translateX(4px);
+}
+
+
+/* =========================================================
+   COMPASS DECORATION
+   ========================================================= */
+
+.ocearis-cta-compass {
+  position: absolute;
+
+  z-index: 2;
+
+  width: 430px;
+  height: 430px;
+
+  right: -170px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  opacity: 0.18;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+
+.ocearis-compass-ring {
+  position: absolute;
+
+  inset: 0;
+
+  border: 1px solid rgba(212, 175, 55, 0.45);
+
+  border-radius: 50%;
+}
+
+
+.ocearis-compass-ring-inner {
+  inset: 45px;
+
+  border-color: rgba(212, 175, 55, 0.25);
+}
+
+
+.ocearis-cta-compass span {
+  position: absolute;
+
+  color: #d4aa51;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.1em;
+}
+
+
+.ocearis-cta-compass span:nth-of-type(1) {
+  top: 14px;
+  left: 50%;
+
+  transform: translateX(-50%);
+}
+
+
+.ocearis-cta-compass span:nth-of-type(2) {
+  right: 14px;
+  top: 50%;
+
+  transform: translateY(-50%);
+}
+
+
+.ocearis-cta-compass span:nth-of-type(3) {
+  bottom: 14px;
+  left: 50%;
+
+  transform: translateX(-50%);
+}
+
+
+.ocearis-cta-compass span:nth-of-type(4) {
+  left: 14px;
+  top: 50%;
+
+  transform: translateY(-50%);
+}
+
+
+.ocearis-compass-needle {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 2px;
+  height: 250px;
+
+  background: linear-gradient(
+    to bottom,
+    #d4aa51 0%,
+    #d4aa51 48%,
+    transparent 49%,
+    transparent 100%
+  );
+
+  transform:
+    translate(-50%, -50%)
+    rotate(42deg);
+
+  transform-origin: center;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+  .statsGrid {
+    gap: 10px;
+  }
+
+  .statCard {
+    min-height: 210px;
+  }
+
+  .ocearis-operations-grid {
+    max-width: 900px;
+  }
+
+  .ocearis-operation-card {
+    padding: 28px;
+  }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 992px) {
+
+  .hero {
+    min-height: 850px;
+
+    background-position: 62% center;
+  }
+
+
+  .heroContent {
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    text-align: center;
+
+    align-items: center;
+  }
+
+
+  .subtitle {
+    justify-content: center;
+  }
+
+
+  .subtitle::before {
+    display: none;
+  }
+
+
+  .description {
+    max-width: 600px;
+  }
+
+
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 12px;
+  }
+
+
+  .ocearis-operations-grid {
+    grid-template-columns: 1fr;
+
+    max-width: 650px;
+
+    gap: 16px;
+  }
+
+
+  .ocearis-operation-card {
+    min-height: 330px;
+  }
+
+
+  .ocearis-operation-featured {
+    transform: none;
+  }
+
+
+  .ocearis-operation-featured:hover {
+    transform: translateY(-10px);
+  }
+
+
+  .ocearis-cta-compass {
+    opacity: 0.08;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  .hero {
+    min-height: 760px;
+
+    padding: 130px 0 100px;
+
+    background:
+      linear-gradient(
+        180deg,
+        rgba(3, 13, 24, 0.10) 0%,
+        rgba(3, 13, 24, 0.04) 45%,
+        rgba(3, 13, 24, 0.22) 100%
+      ),
+      url("/navy-hero-mbile.png") 64% center / cover no-repeat;
+  }
+
+
+  .heroContent {
+    gap: 20px;
+  }
+
+
+  .title {
+    font-size: 46px;
+
+    line-height: 1.05;
+  }
+
+
+  .description {
+    font-size: 13px;
+
+    line-height: 1.8;
+  }
+
+
+  .btnGroup {
+    flex-direction: column;
+
+    width: 100%;
+
+    max-width: 300px;
+  }
+
+
+  .btnGroup a {
+    width: 100%;
+
+    justify-content: center;
+  }
+
+
+  .statsSection {
+    margin-top: -35px;
+  }
+
+
+  .statsGrid {
+    grid-template-columns: 1fr;
+
+    gap: 10px;
+  }
+
+
+  .statCard {
+    min-height: 180px;
+
+    padding: 27px 20px;
+  }
+
+
+  .statNumber {
+    font-size: 43px;
+  }
+
+
+  .pillarsSection {
+    padding: 90px 0;
+  }
+
+
+  .ocearis-operations-header {
+    margin-bottom: 50px;
+  }
+
+
+  .ocearis-operations-title {
+    font-size: 39px;
+  }
+
+
+  .ocearis-operations-description {
+    font-size: 12px;
+  }
+
+
+  .ocearis-operation-card {
+    min-height: 320px;
+
+    padding: 27px;
+  }
+
+
+  .ocearis-operation-top {
+    margin-bottom: 35px;
+  }
+
+
+  .ocearis-operation-content h3 {
+    font-size: 27px;
+  }
+
+
+  .ctaSection {
+    padding: 90px 0;
+  }
+
+
+  .ctaContent {
+    padding: 0 18px;
+  }
+
+
+  .ctaContent h1 {
+    font-size: 42px;
+  }
+
+
+  .ocearis-cta-description {
+    font-size: 13px;
+  }
+
+
+  .ocearis-cta-actions {
+    flex-direction: column;
+
+    width: 100%;
+
+    max-width: 320px;
+  }
+
+
+  .ocearis-cta-primary,
+  .ocearis-cta-secondary {
+    width: 100%;
+  }
+
+
+  .ocearis-cta-compass {
+    width: 300px;
+    height: 300px;
+
+    right: -200px;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+  .hero {
+    min-height: 720px;
+  }
+
+
+  .title {
+    font-size: 40px;
+  }
+
+
+  .subtitle {
+    font-size: 8px;
+  }
+
+
+  .ocearis-operations-title {
+    font-size: 34px;
+  }
+
+
+  .ocearis-operation-content h3 {
+    font-size: 25px;
+  }
+
+
+  .ctaContent h1 {
+    font-size: 36px;
+  }
+
+
+  .ocearis-cta-icon {
+    width: 64px;
+    height: 64px;
+  }
 }

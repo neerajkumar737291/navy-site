@@ -1,190 +1,1007 @@
+/* =========================================================
+   OCEARIS ALLIANCE
+   PREMIUM ABOUT / MARITIME HERITAGE PAGE
+   ========================================================= */
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
 .header {
   position: relative;
-  background: linear-gradient(180deg, #050E1A 0%, #0D1B2E 100%);
-  padding: 140px 0 80px 0;
+
+  min-height: 500px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 145px 0 95px;
+
+  overflow: hidden;
+
   text-align: center;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+
+  background:
+    radial-gradient(
+      circle at 72% 30%,
+      rgba(27, 112, 150, 0.2),
+      transparent 31%
+    ),
+    linear-gradient(
+      135deg,
+      #031521 0%,
+      #062940 56%,
+      #041725 100%
+    );
+
+  border-bottom: 1px solid rgba(212, 175, 55, 0.18);
 }
+
+
+/* Maritime grid */
+
+.header::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px
+    );
+
+  background-size: 80px 80px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black,
+    transparent 90%
+  );
+
+  pointer-events: none;
+}
+
+
+/* Nautical circular detail */
+
+.header::after {
+  content: "";
+
+  position: absolute;
+
+  width: 560px;
+  height: 560px;
+
+  right: -260px;
+  top: -280px;
+
+  border: 1px solid rgba(212, 175, 55, 0.08);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 65px rgba(212, 175, 55, 0.015),
+    0 0 0 130px rgba(212, 175, 55, 0.01);
+
+  pointer-events: none;
+}
+
+
+.header > .container {
+  position: relative;
+
+  z-index: 2;
+}
+
+
+/* =========================================================
+   HERO TYPOGRAPHY
+   ========================================================= */
 
 .header h1 {
+  max-width: 850px;
+
+  margin: 0 auto;
+
+  color: #ffffff;
+
   font-family: var(--font-accent);
-  font-size: 3.5rem;
-  color: var(--color-white);
-  margin-bottom: 16px;
+
+  font-size: clamp(46px, 6vw, 72px);
+
+  font-weight: 600;
+
+  line-height: 1.03;
+
+  letter-spacing: -0.045em;
 }
+
+
+.header h1::after {
+  content: "";
+
+  display: block;
+
+  width: 55px;
+  height: 2px;
+
+  margin: 25px auto 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d4aa51,
+    transparent
+  );
+}
+
 
 .header p {
-  color: var(--color-text-muted-dark);
-  font-size: 1.15rem;
-  max-width: 600px;
-  margin: 0 auto;
+  max-width: 680px;
+
+  margin: 27px auto 0;
+
+  color: rgba(224, 238, 245, 0.67);
+
+  font-size: 14px;
+
+  line-height: 1.9;
 }
 
+
+/* =========================================================
+   ABOUT SECTION
+   ========================================================= */
+
 .aboutSection {
-  background-color: var(--color-navy-deep);
-  padding: 80px 0;
+  position: relative;
+
+  padding: 110px 0;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 10% 20%,
+      rgba(16, 95, 132, 0.08),
+      transparent 27%
+    ),
+    #f4f7f8;
 }
+
+
+/* Keep available for future content blocks */
 
 .contentBlock {
   display: flex;
+
   align-items: center;
-  gap: 64px;
-  margin-bottom: 100px;
+
+  gap: 70px;
+
+  margin-bottom: 110px;
 }
+
 
 .contentBlock:nth-child(even) {
   flex-direction: row-reverse;
 }
 
+
 .textContent {
   flex: 1;
+
   display: flex;
+
   flex-direction: column;
+
   gap: 20px;
 }
 
+
 .subtitle {
-  color: var(--color-brass);
-  font-weight: 600;
+  color: #a47b31;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.2em;
+
   text-transform: uppercase;
-  letter-spacing: 0.15em;
-  font-size: 0.9rem;
 }
+
 
 .title {
+  margin: 0;
+
+  color: #082238;
+
   font-family: var(--font-accent);
-  font-size: 2.5rem;
-  color: var(--color-white);
+
+  font-size: clamp(34px, 4vw, 48px);
+
+  line-height: 1.08;
+
+  letter-spacing: -0.04em;
 }
 
+
 .text {
-  color: var(--color-text-muted-dark);
-  font-size: 1.05rem;
-  line-height: 1.7;
+  color: #65767f;
+
+  font-size: 14px;
+
+  line-height: 1.85;
 }
+
 
 .imageWrapper {
   flex: 1;
-  border-radius: var(--radius-lg);
+
+  position: relative;
+
   overflow: hidden;
-  border: 1px solid rgba(212, 175, 55, 0.2);
-  box-shadow: var(--shadow-lg);
-  aspect-ratio: 16/10;
+
+  aspect-ratio: 16 / 10;
+
+  border: 1px solid rgba(164, 123, 49, 0.24);
+
+  box-shadow:
+    0 25px 55px rgba(8, 34, 56, 0.1);
 }
+
+
+.imageWrapper::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(3, 21, 33, 0.05),
+      rgba(3, 21, 33, 0.25)
+    );
+
+  pointer-events: none;
+}
+
 
 .imageWrapper img {
   width: 100%;
   height: 100%;
+
   object-fit: cover;
+
+  transition:
+    transform 0.8s cubic-bezier(.2,.8,.2,1);
 }
 
-/* History Timeline styling */
+
+.imageWrapper:hover img {
+  transform: scale(1.045);
+}
+
+
+/* =========================================================
+   TIMELINE SECTION
+   ========================================================= */
+
 .timelineSection {
-  background-color: rgba(13, 27, 46, 0.3);
-  padding: 80px 0;
-  border-top: 1px solid rgba(27, 59, 95, 0.2);
-  border-bottom: 1px solid rgba(27, 59, 95, 0.2);
-}
-
-.timelineHeader {
-  text-align: center;
-  margin-bottom: 60px;
-}
-
-.timeline {
   position: relative;
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 20px 0;
+
+  padding: 120px 0 140px;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 15% 30%,
+      rgba(20, 105, 144, 0.14),
+      transparent 27%
+    ),
+    radial-gradient(
+      circle at 90% 70%,
+      rgba(212, 175, 55, 0.055),
+      transparent 25%
+    ),
+    linear-gradient(
+      145deg,
+      #031521,
+      #06243a 60%,
+      #041724
+    );
+
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+
+  border-bottom: 1px solid rgba(212, 175, 55, 0.08);
 }
 
-.timeline::before {
-  content: '';
+
+/* Subtle technical grid */
+
+.timelineSection::before {
+  content: "";
+
   position: absolute;
-  top: 0;
-  left: 50%;
-  width: 2px;
-  height: 100%;
-  background: rgba(212, 175, 55, 0.25);
-  transform: translateX(-50%);
+
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.017) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.017) 1px,
+      transparent 1px
+    );
+
+  background-size: 75px 75px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black,
+    transparent 95%
+  );
+
+  pointer-events: none;
 }
 
-.timelineItem {
+
+/* =========================================================
+   TIMELINE HEADER
+   ========================================================= */
+
+.maritime-timeline-header {
   position: relative;
-  width: 50%;
-  padding: 0 40px;
-  margin-bottom: 40px;
+
+  z-index: 2;
+
+  max-width: 720px;
+
+  margin: 0 auto 80px;
+
+  text-align: center;
 }
 
-.timelineItem:nth-child(odd) {
-  left: 0;
-  text-align: right;
+
+.maritime-timeline-eyebrow {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  margin-bottom: 18px;
+
+  color: #d4aa51;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.23em;
+
+  text-transform: uppercase;
 }
 
-.timelineItem:nth-child(even) {
+
+.maritime-timeline-eyebrow::before,
+.maritime-timeline-eyebrow::after {
+  content: "";
+
+  width: 27px;
+  height: 1px;
+
+  background: #d4aa51;
+}
+
+
+.maritime-timeline-header h1 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-family: var(--font-accent);
+
+  font-size: clamp(40px, 5vw, 58px);
+
+  line-height: 1.04;
+
+  letter-spacing: -0.045em;
+}
+
+
+.maritime-timeline-description {
+  max-width: 620px;
+
+  margin: 23px auto 0;
+
+  color: rgba(220, 235, 243, 0.57);
+
+  font-size: 13px;
+
+  line-height: 1.9;
+}
+
+
+/* =========================================================
+   TIMELINE
+   ========================================================= */
+
+.maritime-timeline {
+  position: relative;
+
+  z-index: 2;
+
+  max-width: 1080px;
+
+  margin: 0 auto;
+
+  padding: 20px 0 30px;
+}
+
+
+/* central line */
+
+.maritime-timeline-line {
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+
   left: 50%;
+
+  width: 1px;
+
+  transform: translateX(-50%);
+
+  background:
+    linear-gradient(
+      to bottom,
+      transparent,
+      rgba(212, 175, 55, 0.5) 8%,
+      rgba(212, 175, 55, 0.5) 92%,
+      transparent
+    );
+}
+
+
+/* =========================================================
+   TIMELINE ITEM
+   ========================================================= */
+
+.maritime-timeline-item {
+  position: relative;
+
+  width: 100%;
+
+  min-height: 180px;
+
+  margin-bottom: 35px;
+}
+
+
+.maritime-timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+
+/* =========================================================
+   YEAR
+   ========================================================= */
+
+.maritime-timeline-year {
+  position: absolute;
+
+  top: 47px;
+
+  width: calc(50% - 50px);
+
+  color: rgba(212, 175, 55, 0.7);
+
+  font-family: var(--font-accent);
+
+  font-size: 52px;
+
+  font-weight: 700;
+
+  line-height: 1;
+
+  letter-spacing: -0.055em;
+
+  pointer-events: none;
+}
+
+
+.maritime-timeline-left
+.maritime-timeline-year {
+  right: 0;
+
+  text-align: right;
+
+  padding-right: 0;
+}
+
+
+.maritime-timeline-right
+.maritime-timeline-year {
+  left: 0;
+
   text-align: left;
 }
 
-.timelineDot {
+
+/* =========================================================
+   MARKER
+   ========================================================= */
+
+.maritime-timeline-marker {
   position: absolute;
-  top: 6px;
-  width: 16px;
-  height: 16px;
+
+  left: 50%;
+  top: 62px;
+
+  z-index: 5;
+
+  width: 18px;
+  height: 18px;
+
+  transform: translateX(-50%);
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(212, 175, 55, 0.75);
+
   border-radius: 50%;
-  background: var(--color-brass);
-  box-shadow: var(--shadow-glow);
+
+  background: #06243a;
+
+  box-shadow:
+    0 0 0 7px rgba(212, 175, 55, 0.035),
+    0 0 22px rgba(212, 175, 55, 0.13);
+}
+
+
+.maritime-timeline-marker span {
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: #d4aa51;
+
+  box-shadow:
+    0 0 10px rgba(212, 175, 55, 0.7);
+}
+
+
+/* =========================================================
+   CARD
+   ========================================================= */
+
+.maritime-timeline-card {
+  position: relative;
+
+  width: calc(50% - 65px);
+
+  min-height: 150px;
+
+  display: flex;
+
+  align-items: center;
+
+  padding: 27px 30px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.055),
+      rgba(255, 255, 255, 0.018)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.09);
+
+  transition:
+    transform 0.45s cubic-bezier(.2,.8,.2,1),
+    border-color 0.45s ease,
+    background 0.45s ease,
+    box-shadow 0.45s ease;
+
+  overflow: hidden;
+}
+
+
+.maritime-timeline-card::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 2px;
+  height: 100%;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    #d4aa51,
+    transparent
+  );
+
+  opacity: 0;
+
+  transition: opacity 0.4s ease;
+}
+
+
+.maritime-timeline-card:hover {
+  border-color: rgba(212, 175, 55, 0.3);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.075),
+      rgba(255, 255, 255, 0.025)
+    );
+
+  box-shadow:
+    0 22px 50px rgba(0, 0, 0, 0.2);
+}
+
+
+/* =========================================================
+   LEFT / RIGHT CARD POSITIONING
+   ========================================================= */
+
+.maritime-timeline-left
+.maritime-timeline-card {
+  margin-right: auto;
+}
+
+
+.maritime-timeline-right
+.maritime-timeline-card {
+  margin-left: auto;
+}
+
+
+/* card hover direction */
+
+.maritime-timeline-left
+.maritime-timeline-card:hover {
+  transform: translateX(-7px);
+}
+
+
+.maritime-timeline-right
+.maritime-timeline-card:hover {
+  transform: translateX(7px);
+}
+
+
+.maritime-timeline-card:hover::before {
+  opacity: 1;
+}
+
+
+/* =========================================================
+   CARD CONTENT
+   ========================================================= */
+
+.maritime-timeline-card-number {
+  position: absolute;
+
+  right: 22px;
+  bottom: -24px;
+
+  color: rgba(255, 255, 255, 0.025);
+
+  font-size: 105px;
+
+  font-weight: 800;
+
+  line-height: 1;
+
+  letter-spacing: -0.09em;
+
+  pointer-events: none;
+}
+
+
+.maritime-timeline-card-content {
+  position: relative;
+
   z-index: 2;
+
+  max-width: 430px;
 }
 
-.timelineItem:nth-child(odd) .timelineDot {
-  right: -8px;
-}
 
-.timelineItem:nth-child(even) .timelineDot {
-  left: -8px;
-}
+.maritime-timeline-card-content h4 {
+  margin: 0 0 11px;
 
-.timelineYear {
+  color: #ffffff;
+
   font-family: var(--font-accent);
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--color-brass);
-  margin-bottom: 8px;
+
+  font-size: 22px;
+
+  line-height: 1.15;
+
+  letter-spacing: -0.025em;
 }
 
-.timelineContent h4 {
-  font-size: 1.15rem;
-  color: var(--color-white);
-  margin-bottom: 8px;
+
+.maritime-timeline-card-content p {
+  margin: 0;
+
+  color: rgba(220, 235, 243, 0.56);
+
+  font-size: 11px;
+
+  line-height: 1.85;
 }
 
-.timelineContent p {
-  color: var(--color-text-muted-dark);
-  font-size: 0.95rem;
-  line-height: 1.6;
+
+.maritime-timeline-card-arrow {
+  position: absolute;
+
+  right: 25px;
+  top: 25px;
+
+  color: rgba(212, 175, 55, 0.6);
+
+  font-size: 18px;
+
+  opacity: 0;
+
+  transform: translateX(-5px);
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
 }
+
+
+.maritime-timeline-card:hover
+.maritime-timeline-card-arrow {
+  opacity: 1;
+
+  transform: translateX(0);
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 992px) {
+
+  .maritime-timeline {
+    max-width: 850px;
+  }
+
+
+  .maritime-timeline-card {
+    width: calc(50% - 50px);
+  }
+
+
+  .maritime-timeline-year {
+    width: calc(50% - 38px);
+
+    font-size: 42px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
 
 @media (max-width: 768px) {
+
+  .header {
+    min-height: 440px;
+
+    padding: 130px 0 80px;
+  }
+
+
+  .header h1 {
+    font-size: 46px;
+  }
+
+
+  .header p {
+    padding: 0 15px;
+
+    font-size: 13px;
+  }
+
+
+  .aboutSection {
+    padding: 80px 0;
+  }
+
+
   .contentBlock,
   .contentBlock:nth-child(even) {
     flex-direction: column;
+
     gap: 40px;
   }
 
-  .timeline::before {
-    left: 20px;
+
+  .timelineSection {
+    padding: 90px 0 100px;
   }
 
-  .timelineItem {
+
+  .maritime-timeline-header {
+    margin-bottom: 55px;
+  }
+
+
+  .maritime-timeline-header h1 {
+    font-size: 40px;
+  }
+
+
+  .maritime-timeline-description {
+    padding: 0 15px;
+
+    font-size: 12px;
+  }
+
+
+  /* Move line to left */
+
+  .maritime-timeline-line {
+    left: 18px;
+
+    transform: none;
+  }
+
+
+  .maritime-timeline-item {
+    min-height: auto;
+
+    padding-left: 48px;
+
+    margin-bottom: 24px;
+  }
+
+
+  /* Marker */
+
+  .maritime-timeline-marker {
+    left: 18px;
+
+    top: 30px;
+  }
+
+
+  /* Hide desktop year placement */
+
+  .maritime-timeline-year,
+  .maritime-timeline-left .maritime-timeline-year,
+  .maritime-timeline-right .maritime-timeline-year {
+    position: relative;
+
+    top: auto;
+    left: auto;
+    right: auto;
+
+    width: auto;
+
+    padding: 0;
+
+    margin-bottom: 10px;
+
+    text-align: left;
+
+    font-size: 29px;
+  }
+
+
+  /* Cards become full width */
+
+  .maritime-timeline-card,
+  .maritime-timeline-left .maritime-timeline-card,
+  .maritime-timeline-right .maritime-timeline-card {
     width: 100%;
-    left: 0 !important;
-    padding-left: 40px;
-    padding-right: 0;
-    text-align: left !important;
+
+    min-height: 145px;
+
+    margin: 0;
+
+    padding: 24px 25px;
   }
 
-  .timelineDot {
-    left: 12px !important;
+
+  .maritime-timeline-left
+  .maritime-timeline-card:hover,
+  .maritime-timeline-right
+  .maritime-timeline-card:hover {
+    transform: translateX(5px);
+  }
+
+
+  .maritime-timeline-card-content h4 {
+    font-size: 20px;
+  }
+
+
+  .maritime-timeline-card-content p {
+    font-size: 11px;
+
+    line-height: 1.75;
+  }
+
+
+  .maritime-timeline-card-arrow {
+    display: none;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+  .header h1 {
+    font-size: 40px;
+  }
+
+
+  .maritime-timeline-header h1 {
+    font-size: 35px;
+  }
+
+
+  .maritime-timeline-item {
+    padding-left: 43px;
+  }
+
+
+  .maritime-timeline-line {
+    left: 15px;
+  }
+
+
+  .maritime-timeline-marker {
+    left: 15px;
+  }
+
+
+  .maritime-timeline-card {
+    padding: 21px;
+  }
+
+
+  .maritime-timeline-card-content h4 {
+    font-size: 18px;
   }
 }

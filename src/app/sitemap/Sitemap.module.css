@@ -1,0 +1,77 @@
+.page {
+  background: var(--color-navy-deep);
+  min-height: 100vh;
+}
+
+.header {
+  padding: 160px 0 60px;
+  background: var(--grad-navy);
+}
+
+.header h1 {
+  font-family: var(--font-accent);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  color: var(--color-white);
+  margin-bottom: 14px;
+}
+
+.header p {
+  color: var(--color-text-muted-dark);
+  max-width: 560px;
+}
+
+.body {
+  padding: 60px 0 100px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: var(--color-navy-mid);
+  border: 1px solid var(--color-navy-light);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+}
+
+.card h2 {
+  font-family: var(--font-accent);
+  font-size: 1.15rem;
+  color: var(--color-brass);
+  margin-bottom: 18px;
+}
+
+.card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text-light);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: var(--transition-fast);
+}
+
+.card a svg {
+  flex-shrink: 0;
+  color: var(--color-brass);
+}
+
+.card a:hover {
+  color: var(--color-brass-hover);
+  transform: translateX(4px);
+}
+
+.empty {
+  color: var(--color-text-muted-dark);
+  font-size: 0.9rem;
+}
